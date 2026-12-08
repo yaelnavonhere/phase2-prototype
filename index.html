@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Identities Usability Prototype</title>
+<meta name="claude:search" content="A clickable dark-theme prototype of a security console Identities page, used for usability testing. People open an identity from a table, review related alerts and risk flags in a side drawer, change alert status, calculate impact and run remediation. A hidden facilitator panel resets the session and logs interactions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -183,6 +184,10 @@ table.t{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:1110p
 .sect{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .sect h3{font-size:16px;line-height:24px;font-weight:600;color:#fff}
 .sect .sp{flex:1}
+.snote{font-size:12px;line-height:16px;color:var(--t3);margin:0 0 12px}
+.wnote{padding:0 12px}
+.wflags .snote{padding:8px 8px 0}
+#sc_nf>.snote{padding-left:8px}
 .vlink{display:inline-flex;align-items:center;gap:8px;height:24px;font-size:12px;line-height:14px;color:var(--link)}
 .alist{display:flex;flex-direction:column;gap:8px}
 .ac{background:var(--stage);border-left:2px solid var(--crit);border-radius:6px;padding:8px 12px;display:flex;gap:4px}
@@ -541,10 +546,10 @@ function detailsHTML(d){const x=d.details;return `<dl class="dl"><h4>Identity</h
 /* narrow */
 function narrowHTML(d){const act=activeAlerts(d);
  const body=S.ntab==='exposure'?`<div class="nx scroll" id="sc_n">
- <div class="sect"><h3>Related Alerts</h3><span class="count">${act.length}</span><span class="sp"></span><button class="vlink" data-act="viewAlerts">View Alerts</button></div>
+ <div class="sect"><h3>Related Alerts</h3><span class="count">${act.length}</span><span class="sp"></span><button class="vlink" data-act="viewAlerts">View Alerts</button></div><p class="snote">These alerts affect the identity's risk score.</p>
  <div class="alist">${act.length?act.map(a=>alertCard(d,a,false)).join(''):`<div class="none" style="color:var(--t3)">No open alerts for this identity.</div>`}</div>
  </div>`
- :S.ntab==='flags'?`<div class="nx scroll" id="sc_nf">${flagsHTML(d)}</div>`
+ :S.ntab==='flags'?`<div class="nx scroll" id="sc_nf"><p class="snote">These risk flags affect the identity's risk score.</p>${flagsHTML(d)}</div>`
  :`<div class="details scroll" id="sc_nd">${detailsHTML(d)}</div>`;
  return `<div class="dbar"><span class="t">Identity details</span><span class="r"><button class="lbtn" data-act="investigate"><span class="ic">${ICONS.expand16.replace(/currentColor/g,'#509AFF')}</span>Investigate</button><button class="xbtn" data-act="close" title="Close">${ic('close24')}</button></span></div>
  <div class="dhd">${idHeader(d,false)}</div><div style="height:16px;flex:none"></div>
@@ -564,10 +569,10 @@ function entHTML(d){const e=entities(d);const q=S.q.trim().toLowerCase();
   ${list.length>5?`<button class="smore" data-act="more" data-k="${k}">${more?'Show less':`Show more (${list.length-5})`}</button>`:''}</div>`}).join('')}
 function needsSearch(d){const e=entities(d);return CATS.some(([k])=>e[k].length>5)}
 function wideHTML(d){const act=activeAlerts(d);let body='';
- if(S.wtab==='alerts') body=`<div class="wc"><div class="acol">${listBar(d)}<div class="alscroll scroll" id="sc_wa"><div class="alist">${act.length?act.map(a=>alertCard(d,a,true)).join(''):`<div class="none" style="color:var(--t3);padding:8px 12px">No open alerts. Closed and ignored alerts no longer count toward the risk score or impact.</div>`}</div></div></div>
+ if(S.wtab==='alerts') body=`<div class="wc"><div class="acol">${listBar(d)}<div class="wnote"><p class="snote">These alerts affect the identity's risk score.</p></div><div class="alscroll scroll" id="sc_wa"><div class="alist">${act.length?act.map(a=>alertCard(d,a,true)).join(''):`<div class="none" style="color:var(--t3);padding:8px 12px">No open alerts. Closed and ignored alerts no longer count toward the risk score or impact.</div>`}</div></div></div>
  <div class="ent"><div class="entin scroll" id="sc_we">${needsSearch(d)||S.q?`<div class="esrch"><label class="f">${ic('search')}<input id="esearch" placeholder="Search entity" value="${esc(S.q)}" autocomplete="off"></label><div class="h"></div></div>`:''}<div id="entList">${entHTML(d)}</div></div>
  ${S.calculating?`<div class="ovl"><span class="spin big"></span>Calculating impact...</div>`:''}</div></div>`;
- else if(S.wtab==='flags') body=`<div class="wflags scroll" id="sc_wf">${flagsHTML(d)}</div>`;
+ else if(S.wtab==='flags') body=`<div class="wflags scroll" id="sc_wf"><p class="snote">These risk flags affect the identity's risk score.</p>${flagsHTML(d)}</div>`;
  else body=`<div class="details scroll" id="sc_wd">${detailsHTML(d)}</div>`;
  return `<div class="dbar"><button class="lbtn back" data-act="back"><span class="ic">${ICONS.arrow_left}</span>Back to overview</button><button class="xbtn" data-act="close" title="Close">${ic('close24')}</button></div>
  <div class="dhd">${idHeader(d,true)}</div><div style="height:16px;flex:none"></div>
