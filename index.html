@@ -138,15 +138,15 @@ table.t{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:1110p
 /* ---------- drawer ---------- */
 .blanket{position:fixed;inset:0;background:rgba(30,31,44,.75);z-index:20}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:640px;background:var(--side);box-shadow:-4px 0 4px rgba(0,0,0,.12),0 8px 8px rgba(0,0,0,.24);z-index:21;display:flex;flex-direction:column;transition:width .28s cubic-bezier(.2,.7,.2,1)}
-.drawer.wide{width:calc(100vw - 430px)}
+.drawer.wide{width:1010px;max-width:100vw} /* fixed width at every resolution 1366–1920 */
 .dbar{height:49px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid var(--div);background:var(--side)}
 .dbar .t{padding:0 16px;font-size:14px;color:var(--t1)}
 .dbar .r{display:flex;align-items:center;gap:0}
 .lbtn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border-radius:4px;color:var(--link);font-size:14px}
 .lbtn:hover{background:rgba(80,154,255,.08)}
 .lbtn.back{padding:0 6px;margin-left:-6px}
-.coach{position:absolute;top:52px;right:44px;width:320px;z-index:5;background:#006aff;border-radius:8px;padding:16px;box-shadow:0 8px 16px rgba(0,0,0,.32);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.coach::before{content:'';position:absolute;top:-6px;right:82px;width:12px;height:12px;background:#006aff;border-radius:2px 0 0 0;transform:rotate(45deg)}
+.coach{position:absolute;top:262px;right:44px;width:320px;z-index:5;background:#006aff;border-radius:8px;padding:16px;box-shadow:0 8px 16px rgba(0,0,0,.32);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.coach::before{content:'';position:absolute;top:-6px;right:69px;width:12px;height:12px;background:#006aff;border-radius:2px 0 0 0;transform:rotate(45deg)}
 .coach .new{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:4px;background:rgba(255,255,255,.2);color:#fff;font-size:12px;line-height:14px}
 .coach .ok{height:32px;padding:0 12px;border-radius:4px;background:#fff;color:#006aff;font-size:14px;font-weight:600}
 .coach .ok:hover{background:#f5f8ff}
@@ -245,6 +245,59 @@ table.t{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:1110p
 .tip[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);right:-12px;background:#54555f;color:var(--t1);font-size:14px;line-height:20px;padding:6px 12px;border-radius:4px;white-space:nowrap;z-index:50;box-shadow:0 8px 16px rgba(0,0,0,.24)}
 .more{display:inline-block;margin-top:12px;font-size:12px;line-height:14px;color:var(--link)}
 .rflist{display:flex;flex-direction:column;gap:0}
+.inl{display:flex;gap:24px;align-items:stretch;border-radius:4px;background:#3a3b46;margin-bottom:8px}
+.inl .bar{width:8px;border-radius:4px 0 0 4px;background:#006aff;flex:none}
+.inl .msg{flex:1;min-width:0;display:flex;gap:8px;align-items:flex-start;padding:8px 16px 8px 0}
+.inl .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.inl .tt{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:24px;font-weight:600;color:#fff}.inl .tt span{flex:1}
+.inl .bd{font-size:14px;line-height:20px;color:#c0c0c4}
+.inl .ix{padding:4px;border-radius:4px;display:flex;color:var(--t2);flex:none}
+.wnote .inl{margin-bottom:8px}
+.ac .top .tl{display:flex;align-items:center;gap:6px}
+.rchip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:4px;background:transparent;border:1px solid #54555f;color:#c0c0c4;font-size:12px;line-height:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabb .tabtag{margin-left:8px;vertical-align:2px;background:transparent;border:1px solid rgba(80,154,255,.64);color:#509aff}
+.risk{position:relative;transition:background .3s,border-color .3s}
+.risk.drop{animation:rpulse 1.2s ease-out}
+@keyframes rpulse{0%{box-shadow:0 0 0 0 rgba(23,234,143,.6)}70%{box-shadow:0 0 0 10px rgba(23,234,143,0)}100%{box-shadow:none}}
+.rdelta{position:absolute;right:-6px;top:-18px;padding:0 6px;height:18px;border-radius:9px;background:#17ea8f;color:#1e1f2c;font-size:12px;line-height:18px;font-weight:700;animation:rdel 2.4s ease-out forwards;pointer-events:none}
+@keyframes rdel{0%{opacity:0;transform:translateY(6px) scale(.6)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.smod{width:400px}.smod .ttl{margin-top:4px}
+.smod{width:344px}.smod .ttl{text-align:center;margin-top:4px}.smod .txt{text-align:center;margin-top:12px}
+.smod>.sok{align-self:center;margin-top:-8px}.modal.smod .btns{justify-content:center;margin-top:16px}
+.dsa{align-self:center;display:flex;align-items:center;gap:8px;margin-top:24px;font-size:14px;line-height:20px;color:var(--t1)}.dsa .cb{margin-top:0;border:1px solid var(--t2);border-radius:2.67px;box-sizing:border-box}.dsa .cb.on{border-color:var(--primary)}
+.bwrap{display:flex;justify-content:center;margin-top:12px}
+.bigrisk{position:relative;display:flex;align-items:center;gap:16px;padding:12px 20px 12px 16px;border:2px solid;border-radius:8px}
+.bseg{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+.bneedle{stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.bnum{font-size:40px;line-height:48px;color:var(--t1);font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.bnum.pop{animation:gpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gpop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.gdelta{position:absolute;right:-14px;top:-12px;padding:0 8px;height:22px;border-radius:11px;background:#17ea8f;color:#1e1f2c;font-size:14px;line-height:22px;font-weight:700;opacity:0;transform:scale(.4)}
+.gdelta.on{animation:gdin .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes gdin{to{opacity:1;transform:scale(1)}}
+.spark{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.spark i{position:absolute;left:0;top:0;opacity:0;animation:cft 1.9s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cft{0%{opacity:1;transform:translate(0,0) rotate(0)}35%{opacity:1;transform:translate(var(--x),var(--y)) rotate(calc(var(--r)*.4))}100%{opacity:0;transform:translate(calc(var(--x)*1.2),var(--fall)) rotate(var(--r))}}
+.icard{margin:8px 24px 16px;padding:9px 8px 9px 24px;border-left:3px solid #789aff;border-radius:0 4px 4px 0;background:#30313d;display:flex;flex-direction:column;gap:12px;flex:none}
+.ich{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.icl{display:flex;flex-direction:column;min-width:0}
+.ict{font-size:16px;line-height:24px;font-weight:600;color:#789aff}
+.icsub{font-size:14px;line-height:18px;color:#c8dfff}
+.icbtn{margin-right:0!important;flex:none;height:32px;padding:0 16px!important}
+.icits{display:flex;align-items:center;gap:18px;height:32px}
+.icit{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:#fff;white-space:nowrap}
+.icit b{font-size:16px;line-height:24px;font-weight:600;color:#fff}
+.icit .ic{color:var(--t2)}
+.icit:hover span,.icit:hover b{color:#509aff}
+.icsep{width:1px;align-self:stretch;background:rgba(255,255,255,.12)}
+#bdfloat{position:fixed;z-index:65;pointer-events:none}#bdfloat .bdpop{display:flex;position:static}
+.bdwrap{position:relative;display:inline-flex;cursor:default;outline:none}.bdwrap:hover .bdpop,.bdwrap:focus .bdpop,.bdwrap.open .bdpop{display:flex}
+.bdpop{display:none;position:absolute;top:calc(100% + 8px);right:0;width:288px;z-index:30;background:#30313d;border:1px solid #42434e;border-radius:8px;box-shadow:0 8px 16px rgba(0,0,0,.32);padding:16px;flex-direction:column;gap:10px;text-align:left}
+.bdh{display:flex;align-items:baseline;gap:6px;font-size:14px;color:var(--t2)}.bdh b{font-size:20px;line-height:28px;color:var(--t1);margin-left:auto}.bdh .of{font-size:12px}
+.bdbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.08);gap:2px}
+.bdrow{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--t1)}.bdrow b{margin-left:auto;font-weight:600}
+.bdrow .dot{width:8px;height:8px;border-radius:2px}
+.bdft{font-size:12px;line-height:16px;color:var(--t2);border-top:1px solid var(--div);padding-top:10px}
 .rf{border-bottom:1px solid var(--div);padding:16px 0;display:flex;flex-direction:column;gap:12px}
 .rfh{display:flex;align-items:flex-start;justify-content:space-between;padding-right:8px;cursor:pointer;border-radius:4px}
 .rf:hover{background:rgba(255,255,255,.04)}
@@ -403,7 +456,7 @@ function A(n,sev,kind,title,date,time,prevented,w,ent,actions){return {n,sev,kin
 const SRC={entra:['cloud','Entra ID'],ad:['domain','Domain'],local:['local','Local'],okta:['cloud','Okta']};
 
 const IDENTITIES=[
- {id:'iw',ini:'IW',name:'Isaac Williams',sam:'iwilliams',email:'isaac.williams@lab.co',type:'Cloud',typeIc:'cloud',priv:'Admin',privLabel:'Entra ID Admin',av:'#3a509b',avT:'#99b3ff',base:12,
+ {id:'iw',ini:'IW',name:'Isaac Williams',sam:'iwilliams',email:'isaac.williams@lab.co',type:'Cloud',typeIc:'cloud',priv:'Admin',privLabel:'Entra ID Admin',av:'#3a509b',avT:'#99b3ff',base:0,
   groups:['Manually Installed Agents','Windows Servers'],created:['30 SEP 2025','12:35:12'],logon:['30 SEP 2025','12:35:12'],lastAct:'30 SEP 2025',lastSeen:'30 SEP 2025',
   misconf:['Privileged directory role',2],
   details:{dept:'Finance',title:'Senior Financial Analyst',manager:'Daniel Mor',domain:'lab.co',upn:'isaac.williams@lab.co',pwd:'14 JAN 2024 08:02:11 UTC',mfa:'Not enforced',src:'Entra ID, Active Directory',ou:'OU=Finance,OU=Users,DC=lab,DC=co',devices:'WIN-FIN-14, MBP-IW-02'},
@@ -418,9 +471,9 @@ const IDENTITIES=[
    A(5,'medium','Identity alert','Suspicious Inbox Forwarding Rule','21 AUG 2025','09:12:44',false,8,{i:['92.40.12.3']}),
   ],
   flags:[
-   {k:'cc',title:'Compromised credentials',sev:'critical',src:'entra',desc:'Credentials for this account appeared in an LSASS dump and were reused for Pass-the-Hash.',rec:'Disable the account until the password is reset and active sessions are reviewed.',act:'disable',mitre:['T1003'],alert:1},
-   {k:'ip',title:'Active sessions from a suspicious IP',sev:'critical',src:'entra',desc:'2 sessions are active from 185.220.101.7 (Tor exit node).',rec:'Revoke all active sessions and require the user to sign in again with MFA.',act:'revoke',mitre:['T1550.004','T1078.004'],alert:4},
-   {k:'pw',title:'Privileged password never expires',sev:'medium',src:'ad',desc:'This privileged account is excluded from the password expiration policy.',rec:'Remove the account from the “Password never expires” exception and rotate the password.',mitre:['T1078.002']},
+   {k:'cc',title:'Compromised credentials',sev:'critical',src:'entra',desc:'Credentials for this account appeared in an LSASS dump and were reused for Pass-the-Hash.',rec:'Disable the account until the password is reset and active sessions are reviewed.',act:'disable',mitre:['T1003'],alert:1,w:6},
+   {k:'ip',title:'Active sessions from a suspicious IP',sev:'critical',src:'entra',desc:'2 sessions are active from 185.220.101.7 (Tor exit node).',rec:'Revoke all active sessions and require the user to sign in again with MFA.',act:'revoke',mitre:['T1550.004','T1078.004'],alert:4,w:4},
+   {k:'pw',title:'Privileged password never expires',sev:'medium',src:'ad',desc:'This privileged account is excluded from the password expiration policy.',rec:'Remove the account from the “Password never expires” exception and rotate the password.',mitre:['T1078.002'],w:2},
   ]},
  {id:'ls',ini:'ÉD',name:'Local Support',sam:'local_support',email:'local_support',type:'Local',typeIc:'local',priv:'User',privLabel:'Local user',av:'#42434e',avT:'#c0c0c4',base:28,
   groups:['Helpdesk','Local Administrators (WIN-HD-04)'],created:['12 MAR 2021','09:14:55'],logon:['30 SEP 2025','08:47:03'],lastAct:'30 SEP 2025',lastSeen:'30 SEP 2025',
@@ -447,7 +500,7 @@ const IDENTITIES=[
    {k:'pd',title:'Privileged directory role',sev:'high',src:'entra',desc:'Holds Global Administrator without a just-in-time (PIM) assignment.',rec:'Move the role to an eligible PIM assignment with approval.',mitre:['T1098.003']},
    {k:'ss',title:'Active sessions on an unmanaged device',sev:'medium',src:'entra',desc:'1 session is active from an unmanaged macOS device.',rec:'Revoke the session and require a compliant device.',act:'revoke',mitre:['T1078.004']},
   ]},
- {id:'et',ini:'ET',name:'Emma Thompson',sam:'ethompson',email:'emma.thompson@lab.co',sub:'eriksson.se',type:'Domain',typeIc:'domain',priv:'Admin',privLabel:'Server Operators',av:'#3d7086',avT:'#bfe9ff',base:9,
+ {id:'et',ini:'ET',name:'Emma Thompson',sam:'ethompson',email:'emma.thompson@lab.co',sub:'eriksson.se',type:'Domain',typeIc:'domain',priv:'Admin',privLabel:'Server Operators',av:'#3d7086',avT:'#bfe9ff',base:1,
   groups:['Server Operators'],created:['19 JUL 2019','13:02:00'],logon:['29 SEP 2025','17:44:20'],lastAct:'29 SEP 2025',lastSeen:'29 SEP 2025',
   misconf:['Unconstrained delegation',0],
   details:{dept:'Infrastructure',title:'Infrastructure Engineer',manager:'Michael Brooks',domain:'lab.co',upn:'emma.thompson@lab.co',pwd:'21 JUN 2025 09:12:40 UTC',mfa:'Enforced (FIDO2)',src:'Active Directory',ou:'OU=Infra,OU=Users,DC=lab,DC=co',devices:'WIN-INF-08'},
@@ -455,7 +508,7 @@ const IDENTITIES=[
    A(1,'medium','Identity alert','Password Spray Attempt','29 SEP 2025','03:18:52',true,8,{i:['103.151.42.8']}),
    A(2,'low','Identity alert','Sign-in from New Device','24 SEP 2025','09:40:15',false,6,{h:['MBP-ET-01'],i:['10.0.9.44']}),
   ],
-  flags:[{k:'ud',title:'Unconstrained delegation',sev:'high',src:'ad',desc:'Kerberos unconstrained delegation is enabled on this account.',rec:'Switch to constrained or resource-based delegation.',mitre:['T1558']}]},
+  flags:[{k:'ud',title:'Unconstrained delegation',sev:'high',src:'ad',desc:'Kerberos unconstrained delegation is enabled on this account.',rec:'Switch to constrained or resource-based delegation.',mitre:['T1558'],w:Math.min(9,8)}]},
 ];
 // Remaining table rows: lighter data, still consistent.
 [
@@ -469,22 +522,29 @@ const IDENTITIES=[
 ].forEach(r=>{const [id,ini,name,sam,sub,type,typeIc,priv,av,avT,base,mis,plus,al]=r;
   IDENTITIES.push({id,ini,name,sam,email:sam+'@lab.co',sub,type,typeIc,priv,privLabel:priv==='Admin'?'Entra ID Admin':'User',av,avT,base,groups:['All Users'],created:['14 APR 2022','10:00:00'],logon:['30 SEP 2025','09:30:00'],lastAct:'30 SEP 2025',lastSeen:'30 SEP 2025',misconf:[mis,plus],
    details:{dept:'—',title:'—',manager:'—',domain:'lab.co',upn:sam+'@lab.co',pwd:'—',mfa:mis==='No MFA'?'Not registered':'Enforced',src:'Entra ID',ou:'—',devices:'—'},
-   alerts:al.map((a,i)=>A(i+1,...a)),flags:[{k:'m',title:mis,sev:'medium',src:'entra',desc:'Detected by the identity posture scan.',rec:'Review the account configuration.',mitre:['T1078']}]});
+   alerts:al.map((a,i)=>A(i+1,...a)),flags:[{k:'m',title:mis,sev:'medium',src:'entra',desc:'Detected by the identity posture scan.',rec:'Review the account configuration.',mitre:['T1078'],w:Math.min(base,8)}]});IDENTITIES[IDENTITIES.length-1].base-=Math.min(base,8);
 });
+// every identity's baseline points live in its risk flags, so the breakdown is Alerts + Risk flags
+IDENTITIES.forEach(d=>{if(!d.base||!d.flags.length)return;const nf=d.flags.filter(f=>f.w==null);const tgt=nf.length?nf:[d.flags[d.flags.length-1]];
+ const per=Math.floor(d.base/tgt.length);tgt.forEach((f,i)=>{f.w=(f.w||0)+per+(i===0?d.base-per*tgt.length:0)});d.base=0});
 let DATA=JSON.parse(JSON.stringify(IDENTITIES));
+const VM=location.hash.match(/v=(\w+)/);
 IDENTITIES.forEach(d=>d.status='Enabled');DATA.forEach(d=>d.status='Enabled');
 
 const idn=id=>DATA.find(d=>d.id===id);
 const activeAlerts=d=>d.alerts.filter(a=>ACTIVE(a.status));
-const score=d=>Math.min(100,d.base+activeAlerts(d).reduce((s,a)=>s+a.w,0));
+const openFlags=d=>d.flags.filter(f=>!f.done);
+const alertPts=d=>activeAlerts(d).reduce((s,a)=>s+a.w,0),flagPts=d=>openFlags(d).reduce((s,f)=>s+(f.w||0),0);
+const score=d=>Math.min(100,d.base+alertPts(d)+flagPts(d));
+const riskChip=w=>w?`<!-- DS3 Tag: Natural, Outline, S (node 23830:93252) --><span class="rchip" title="Adds ${w} points to the identity's risk score">+${w} risk score</span>`:'';
 const rcls=s=>s>=80?0:s>=60?1:s>=40?2:3;
-const riskBadge=s=>`<span class="risk r${rcls(s)}">${ic('risk'+rcls(s),'ic32')}<span>${s}</span></span>`;
+const riskBadge=(s,id)=>`<span class="risk r${rcls(s)}" ${id?`data-sid="${id}"`:''}>${ic('risk'+rcls(s),'ic32')}<span>${s}</span></span>`;
 function scopeAlerts(d){const act=activeAlerts(d);return S.calc&&S.calc.id===d.id?act.filter(a=>S.calc.ns.includes(a.n)):act}
 function entities(d){const out={hosts:[],ips:[],files:[],procs:[]};scopeAlerts(d).forEach(a=>CATS.forEach(([k])=>a[k].forEach(v=>{if(!out[k].includes(v))out[k].push(v)})));return out}
 
 /* ================= STATE ================= */
-const S={view:'table',id:null,ntab:'exposure',wtab:'alerts',sel:[],calc:null,calculating:false,q:'',more:{},at:[],flags:[],nmore:false,sim:'none',speed:1,startTab:null,flash:[]};
-function resetAll(){DATA=JSON.parse(JSON.stringify(IDENTITIES));Object.assign(S,{view:'table',id:null,ntab:'exposure',wtab:'alerts',sel:[],calc:null,calculating:false,q:'',more:{},at:[],flags:[],nmore:false,flash:[],tipSeen:false});closeLayer();document.getElementById('toasts').innerHTML='';render();}
+const S={inl:{},v:VM?VM[1]:'',view:'table',id:null,ntab:'exposure',wtab:'alerts',sel:[],calc:null,calculating:false,q:'',more:{},at:[],flags:[],nmore:false,sim:'none',speed:1,startTab:null,flash:[]};
+function resetAll(){DATA=JSON.parse(JSON.stringify(IDENTITIES));Object.assign(S,{view:'table',id:null,ntab:'exposure',wtab:'alerts',sel:[],calc:null,calculating:false,q:'',more:{},at:[],flags:[],nmore:false,flash:[],tipSeen:false,scoreModalSeen:false,inl:{}});closeLayer();document.getElementById('toasts').innerHTML='';render();}
 
 /* ================= LOG (for usability sessions) ================= */
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem('idp2log')||'[]')}catch(e){}
@@ -514,7 +574,7 @@ function tableHTML(){const cols=[['User name',157],['Type',98],['Identity Risk S
  DATA.map(d=>{const s=score(d);return `<tr class="r ${S.id===d.id&&S.view!=='table'?'on':''}" data-row="${d.id}">
  <td><div class="u"><span class="a" style="background:${d.av};color:${d.avT}">${d.ini}</span><div style="min-width:0"><div class="n">${d.name}</div><div class="s">${d.sub||d.email}</div></div></div></td>
  <td><span class="tc">${ic(d.typeIc)}${d.type}</span></td>
- <td>${riskBadge(s)}</td>
+ <td>${riskBadge(s,d.id)}</td>
  <td><span class="tc"><span class="ptag ${d.priv==='Admin'?'':'u'}">${d.priv==='Admin'?ic('admin'):ic('user16')}</span>${d.priv}</span></td>
  <td><span class="tc"><span class="tag blue" style="max-width:160px"><span>${d.misconf[0]}</span></span>${d.misconf[1]?`<span style="font-size:12px">+${d.misconf[1]}</span>`:''}</span></td>
  <td><span class="tc" style="gap:4px">${alertSummary(d)}</span></td>
@@ -532,13 +592,23 @@ function pageHTML(){return navHTML()+`<main class="body">${headerHTML()}<div cla
 function dtime(date,time){return `<span class="adt">${date} ${time} UTC</span>`}
 function idHeader(d,wide){const st=d.status==='Enabled'?`<span class="ic">${ICONS.enabled}</span>Enabled`:`${icDisabledDot()}Disabled`;
  let h=`<div class="idtop"><div class="idname"><div style="display:flex;align-items:center;gap:8px"><span class="avatar" style="background:${d.av};color:${d.avT}">${d.ini}</span><div><div class="nm">${d.name}</div><div class="sub">${d.sam}<i></i>${d.email}</div></div></div>
- <div class="idstat"><span class="caps">Status</span><span class="ind">${st}</span></div></div>${riskBadge(score(d))}</div>`;
+ <div class="idstat"><span class="caps">Status</span><span class="ind">${st}</span></div></div><span class="bdwrap ${S.v==='bd'?'open':''}">${riskBadge(score(d),d.id)}${breakdownHTML(d)}</span></div>`;
  if(!wide){h+=`<div style="display:flex;flex-direction:column;gap:8px;margin-top:-4px">
   <div class="row2"><span class="lab"><span class="caps">Type</span><span class="tag blue">${ic(d.typeIc)}<span>${d.type}</span></span></span><span class="vd"></span>
   <span class="lab" style="align-items:center"><span class="caps">Privilege level</span><span class="ptag ${d.priv==='Admin'?'':'u'}" style="margin-left:0">${d.priv==='Admin'?ic('admin'):ic('user16')}</span><span style="font-size:14px;line-height:22px">${d.privLabel}</span></span></div>
   <div class="row2" style="gap:6px"><span class="caps">Groups</span>${d.groups.map(g=>`<span class="tag purple"><span>${g}</span></span>`).join('')}</div>
   <div class="dates"><div><span class="caps">Account creation date</span><span class="d1">${d.created[0]}</span><span class="d2">${d.created[1]} UTC</span></div><div><span class="caps">Last logon</span><span class="d1">${d.logon[0]}</span><span class="d2">${d.logon[1]} UTC</span></div></div></div>`}
- return h+stripHTML(d,wide)}
+ return h+(!wide?'':stripHTML(d,wide))}
+function impactCardHTML(d){const e=entities(d);
+ return `<!-- Figma 18122:40422 "Impact strip" --><div class="icard"><div class="ich"><div class="icl"><span class="ict">Impact</span><span class="icsub">Entities affected by this identity’s alerts.</span></div>
+ <button class="lbtn ol icbtn" data-act="investigate" data-src="card"><span class="ic">${BINOCULARS}</span>Investigate impact</button></div>
+ <div class="icits">${CATS.map(([k,l,i])=>`<button class="icit" data-act="investigate" data-src="count-${k}">${ic(i)}<span>${l}</span><b>${e[k].length}</b></button>`).join('<span class="icsep"></span>')}</div></div>`}
+function breakdownHTML(d){const a=alertPts(d),f=flagPts(d),b=d.base,t=score(d);const W=v=>Math.round(v/Math.max(t,1)*100);
+ return `<!-- NEW: not yet in kit (score breakdown popover) --><div class="bdpop" role="tooltip"><div class="bdh"><span>Risk score</span><b>${t}</b><span class="of">/ 100</span></div>
+ <div class="bdbar"><i style="width:${W(a)}%;background:#ff4842"></i><i style="width:${W(f)}%;background:#f99d2f"></i>${b?`<i style="width:${W(b)}%;background:#7d7e87"></i>`:''}</div>
+ <div class="bdrow"><span class="dot" style="background:#ff4842"></span>Open alerts (${activeAlerts(d).length})<b>${a}</b></div>
+ <div class="bdrow"><span class="dot" style="background:#f99d2f"></span>Risk flags (${openFlags(d).length})<b>${f}</b></div>
+ ${b?`<div class="bdrow"><span class="dot" style="background:#7d7e87"></span>Baseline<b>${b}</b></div>`:''}</div>`}
 function stripHTML(d,wide){const e=entities(d);const calc=S.calc&&S.calc.id===d.id;
  const items=CATS.map(([k,l,i])=>`<span class="it">${ic(i)}${l} <b>${S.calculating?'–':e[k].length}</b></span>`).join('<span class="sep"></span>');
  let rt='';
@@ -552,15 +622,15 @@ function actionTaken(a){return `<div class="at"><span class="caps">Action taken<
 function alertCard(d,a,wide){const open=S.at.includes(d.id+':'+a.n);const sel=S.sel.includes(a.n);
  const atBtn=a.actions.length?`<button class="atl" data-act="at" data-n="${a.n}">${open?'Hide':'Show'} action taken<span class="ic">${(open?ICONS.chev_up:ICONS.chev_down).replace(/currentColor/g,'#509AFF')}</span></button>`:'';
  return `<div class="ac ${a.sev} ${wide?'w':''} ${S.flash.includes(a.n)?'flash':''}" data-card="${a.n}">${wide?`<span class="cb ${sel?'on':''}" data-act="sel" data-n="${a.n}" role="checkbox" aria-checked="${sel}">${ICONS.checkbox}</span>`:''}
- <div class="main"><div class="top"><span class="sev ${a.sev}">${a.sev}</span>${dtime(a.date,a.time)}</div>
+ <div class="main"><div class="top"><span class="tl"><span class="sev ${a.sev}">${a.sev}</span>${riskChip(a.w)}</span>${dtime(a.date,a.time)}</div>
  <div class="ah"><div class="d"><div class="ty">${a.kind}</div><div class="ti" title="${esc(a.title)}">${a.title}</div></div>
  <span class="prev ${a.prevented?'ok':'no'}"><span class="ic">${a.prevented?ICONS.shield_ok:ICONS.shield_no}</span>${a.prevented?'Prevented by Cynet':'Not mitigated'}</span></div>
- <div class="acts">${open?'':atBtn}${!wide?`<button class="atl vimp" data-act="vimpact" data-n="${a.n}">View impact</button>`:''}<span class="sp"></span>${statusDD(a)}</div>
+ <div class="acts">${open?'':atBtn}<span class="sp"></span>${statusDD(a)}</div>
  ${open?actionTaken(a)+`<div class="acts">${atBtn}</div>`:''}</div></div>`}
 function flagsHTML(d){return `<div class="rflist">`+d.flags.map(f=>{const o=S.flags.includes(d.id+':'+f.k);const done=f.done;const [si,sl]=SRC[f.src];
  const sevIc={critical:'sev_crit',high:'sev_high',medium:'sev_med',low:'sev_low'}[f.sev];
  return `<div class="rf"><div class="rfh" data-act="flag" data-k="${f.k}"><div class="rfc"><div style="display:flex;flex-direction:column;gap:8px"><div class="rft">${f.title}${f.act&&!o&&!done?'<span class="tag blue"><span>Remediation available</span></span>':''}</div>
- <div class="rfm"><span class="sevt ${f.sev}">${ic(sevIc)}${f.sev}</span><span class="tag blue">${ic(si)}<span>${sl}</span></span></div></div><div class="rfd">${f.desc}</div></div>
+ <div class="rfm"><span class="sevt ${f.sev}">${ic(sevIc)}${f.sev}</span><span class="tag blue">${ic(si)}<span>${sl}</span></span>${done?'':riskChip(f.w)}</div></div><div class="rfd">${f.desc}</div></div>
  <span class="exp">${o?ICONS.chev_down.replace(/currentColor/g,'#EDEDEE'):ICONS.chev_right}</span></div>
  ${o?`<div class="rfx" style="padding-left:0"><div class="ln"><div style="flex:1;display:flex;flex-direction:column;gap:4px"><span class="lab9">Remediation recommendation</span><span class="rfd">${f.rec}</span></div>
  ${f.act?(done?`<span class="done"><span class="ic">${ICONS.st_closed.replace(/currentColor/g,'#17EA8F')}</span>${f.act==='disable'?'User disabled':'Sessions revoked'}</span>`:`<button class="obtn" data-act="rem" data-k="${f.k}">${f.act==='disable'?'Disable user':'Revoke sessions'}</button>`):''}</div>
@@ -572,15 +642,19 @@ function detailsHTML(d){const x=d.details;return `<dl class="dl"><h4>Identity</h
 /* narrow */
 function narrowHTML(d){const act=activeAlerts(d);
  const body=S.ntab==='exposure'?`<div class="nx scroll" id="sc_n">
- <div class="sect"><h3>Related Alerts</h3><span class="count">${act.length}</span><span class="sp"></span><button class="vlink" data-act="viewAlerts">View Alerts</button></div><p class="snote">These alerts affect the identity's risk score.</p>
+ <div class="sect"><h3>Related Alerts</h3><span class="count">${act.length}</span><span class="sp"></span><button class="vlink" data-act="viewAlerts">View Alerts</button></div>${inlineMsg('al')}
  <div class="alist">${act.length?act.map(a=>alertCard(d,a,false)).join(''):`<div class="none" style="color:var(--t3)">No open alerts for this identity.</div>`}</div>
  </div>`
- :S.ntab==='flags'?`<div class="nx scroll" id="sc_nf"><p class="snote">These risk flags affect the identity's risk score.</p>${flagsHTML(d)}</div>`
+ :S.ntab==='flags'?`<div class="nx scroll" id="sc_nf">${inlineMsg('fl')}${flagsHTML(d)}</div>`
  :`<div class="details scroll" id="sc_nd">${detailsHTML(d)}</div>`;
- return `<div class="dbar"><span class="t">Identity details</span><span class="r"><button class="lbtn ol" data-act="investigate" data-src="header"><span class="ic">${BINOCULARS}</span>Investigate impact</button><button class="xbtn" data-act="close" title="Close">${ic('close24')}</button></span></div>
- <div class="dhd">${idHeader(d,false)}</div><div style="height:16px;flex:none"></div>
- <div class="tabs"><button class="tabb ${S.ntab==='exposure'?'on':''}" data-act="ntab" data-t="exposure">Alerts</button><button class="tabb ${S.ntab==='flags'?'on':''}" data-act="ntab" data-t="flags">Risk flags &amp; remediations</button><button class="tabb ${S.ntab==='details'?'on':''}" data-act="ntab" data-t="details">Identity details</button></div>
+ return `<div class="dbar"><span class="t">Identity details</span><span class="r"><button class="xbtn" data-act="close" title="Close">${ic('close24')}</button></span></div>
+ <div class="dhd">${idHeader(d,false)}</div>${impactCardHTML(d)}
+ <div class="tabs"><button class="tabb ${S.ntab==='exposure'?'on':''}" data-act="ntab" data-t="exposure">Alerts</button><button class="tabb ${S.ntab==='flags'?'on':''}" data-act="ntab" data-t="flags">Risk flags${remTag(d)}</button><button class="tabb ${S.ntab==='details'?'on':''}" data-act="ntab" data-t="details">Identity details</button></div>
  <div class="dbody">${body}</div>${S.tipSeen||!S.tipReady?'':tipHTML()}`}
+const INLT={al:'Open or in-progress alerts affect the identity’s Risk Score',fl:'Risk flags affect the identity’s Risk Score'};
+const INL={al:'Closing alerts and completing remediation actions for Risk Flags will improve the identity’s Risk Score.',fl:'Risk flags are weaknesses an attacker could exploit, even without an active attack. Completing their remediation actions will improve the identity’s Risk Score.'};
+function inlineMsg(k){if(S.inl[k])return '';return `<!-- Figma "Inline" (DS3 Inline, Info) --><div class="inl" role="note"><span class="bar"></span><div class="msg"><span class="ic ic24">${ICONS.info_fill.replace(/#7D7E87/gi,'#006AFF')}</span><div class="tx"><div class="tt"><span>${INLT[k]}</span><button class="ix" data-act="inlx" data-k="${k}" aria-label="Dismiss">${ic('close16')}</button></div><div class="bd">${INL[k]}</div></div></div></div>`}
+function remTag(d){const n=d.flags.filter(f=>f.act&&!f.done).length;return n?`<span class="tag blue tabtag"><span>${n} remediation${n>1?'s':''} available</span></span>`:''}
 function tipHTML(){return `<div class="coach" role="dialog" aria-labelledby="tipT"><span class="new">New</span><div class="tt" id="tipT">Investigate impacted entities</div><div class="ents"><span>Hosts</span><span>IPs</span><span>Files</span><span>Processes</span></div><p>See which entities each alert affects. Select alerts to <b>calculate impact</b> for them only, or change their status at once.</p><div class="tb"><button class="ok" data-act="tipok">Got it</button></div></div>`}
 var tipTimer=null;function scheduleTip(){clearTimeout(tipTimer);S.tipReady=false;if(S.tipSeen)return;tipTimer=setTimeout(()=>{if(S.view!=='narrow'||S.tipSeen)return;S.tipReady=true;const b=document.querySelector('.dbody');if(b&&!document.querySelector('.coach')){b.parentElement.insertAdjacentHTML('beforeend',tipHTML());log('tip_shown','')}},2500)}
 
@@ -597,14 +671,14 @@ function entHTML(d){const e=entities(d);const sc=scopeAlerts(d);const q=S.q.trim
   ${list.length>5?`<button class="smore" data-act="more" data-k="${k}">${more?'Show less':`Show more (${list.length-5})`}</button>`:''}</div>`}).join('')}
 function needsSearch(d){const e=entities(d);return CATS.some(([k])=>e[k].length>5)}
 function wideHTML(d){const act=activeAlerts(d);let body='';
- if(S.wtab==='alerts') body=`<div class="wc"><div class="whd">${listBar(d)}</div><div class="wnotes"><div class="wnote"><p class="snote">These alerts affect the identity's risk score.</p></div><div class="wnote"><p class="snote">Entities these alerts affect.</p></div></div><div class="wcols"><div class="acol"><div class="alscroll scroll" id="sc_wa"><div class="alist">${act.length?act.map(a=>alertCard(d,a,true)).join(''):`<div class="none" style="color:var(--t3);padding:8px 12px">No open alerts. Closed and ignored alerts no longer count toward the risk score or impact.</div>`}</div></div></div>
+ if(S.wtab==='alerts') body=`<div class="wc"><div class="whd">${listBar(d)}</div><div class="wnotes"><div class="wnote">${inlineMsg('al')}</div><div class="wnote"><p class="snote">Entities these alerts affect.</p></div></div><div class="wcols"><div class="acol"><div class="alscroll scroll" id="sc_wa"><div class="alist">${act.length?act.map(a=>alertCard(d,a,true)).join(''):`<div class="none" style="color:var(--t3);padding:8px 12px">No open alerts. Closed and ignored alerts no longer count toward the risk score or impact.</div>`}</div></div></div>
  <div class="ent"><div class="entin scroll" id="sc_we">${needsSearch(d)||S.q?`<div class="esrch"><label class="f">${ic('search')}<input id="esearch" placeholder="Search entity" value="${esc(S.q)}" autocomplete="off"></label><div class="h"></div></div>`:''}<div id="entList">${entHTML(d)}</div></div>
  ${S.calculating?`<div class="ovl"><span class="spin big"></span>Calculating impact...</div>`:''}</div></div></div>`;
- else if(S.wtab==='flags') body=`<div class="wflags scroll" id="sc_wf"><p class="snote">These risk flags affect the identity's risk score.</p>${flagsHTML(d)}</div>`;
+ else if(S.wtab==='flags') body=`<div class="wflags scroll" id="sc_wf">${inlineMsg('fl')}${flagsHTML(d)}</div>`;
  else body=`<div class="details scroll" id="sc_wd">${detailsHTML(d)}</div>`;
  return `<div class="dbar"><button class="lbtn back" data-act="back"><span class="ic">${ICONS.arrow_left}</span>Back to overview</button><button class="xbtn" data-act="close" title="Close">${ic('close24')}</button></div>
  <div class="dhd">${idHeader(d,true)}</div><div style="height:16px;flex:none"></div>
- <div class="tabs"><button class="tabb ${S.wtab==='alerts'?'on':''}" data-act="wtab" data-t="alerts">Alerts &amp; impact</button><button class="tabb ${S.wtab==='flags'?'on':''}" data-act="wtab" data-t="flags">Risk flags &amp; remediations</button><button class="tabb ${S.wtab==='details'?'on':''}" data-act="wtab" data-t="details">Identity details</button></div>
+ <div class="tabs"><button class="tabb ${S.wtab==='alerts'?'on':''}" data-act="wtab" data-t="alerts">Alerts &amp; impact</button><button class="tabb ${S.wtab==='flags'?'on':''}" data-act="wtab" data-t="flags">Risk flags${remTag(d)}</button><button class="tabb ${S.wtab==='details'?'on':''}" data-act="wtab" data-t="details">Identity details</button></div>
  <div class="dbody">${body}</div>`}
 
 /* ================= RENDER ROOT ================= */
@@ -648,6 +722,52 @@ function toast({kind='ok',title,body,action,onAction,sticky}){const box=document
  box.appendChild(el);log('toast',title);
  if(!sticky&&kind!=='err') setTimeout(()=>el.remove(),7000);}
 
+/* ================= RISK SCORE FEEDBACK ================= */
+const RCOL=['#FF7475','#FF8E58','#FFBA42','#FFF196'];
+const ease=t=>1-Math.pow(1-t,3);
+function tween(ms,fn,done){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){fn(1);done&&done();return}const t0=Date.now();const id=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/ms);fn(ease(t));if(t>=1){clearInterval(id);done&&done()}},16)}
+function scoreFeedback(d,from,reason,then){const to=score(d);if(to>=from){then();return}
+ if(!S.scoreModalSeen){scoreModal(d,from,to,reason);return}
+ animateBadges(d,from,to);setTimeout(then,1500*S.speed)}
+function animateBadges(d,from,to){log('score_anim',from+'->'+to);
+ document.querySelectorAll(`.risk[data-sid="${d.id}"]`).forEach(b=>{const num=b.querySelector('span:last-child');const icn=b.querySelector('.ic');
+  b.classList.add('drop');const dl=document.createElement('span');dl.className='rdelta';dl.textContent='−'+(from-to);b.appendChild(dl);
+  tween(1100,t=>{const v=Math.round(from+(to-from)*t);num.textContent=v;b.className=b.className.replace(/\br[0-3]\b/,'r'+rcls(v))},()=>{setTimeout(()=>{b.classList.remove('drop');dl.remove()},1400)})})}
+/* big risk badge, drawn like the existing risk score icon; colors blend continuously between levels */
+const RSTOP=[[30,'#FFF196','#44413b','#a5973f'],[50,'#FFBA42','#3f3533','#b17c25'],[70,'#FF8E58','#402930','#a3401a'],[90,'#FF7475','#462e3c','#9e2b36']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),toHx=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+function rColors(v){if(v<=RSTOP[0][0])return RSTOP[0].slice(1);if(v>=RSTOP[3][0])return RSTOP[3].slice(1);
+ for(let k=0;k<3;k++){const a=RSTOP[k],b=RSTOP[k+1];if(v<=b[0]){const t=(v-a[0])/(b[0]-a[0]);return [1,2,3].map(c=>toHx(hx(a[c]).map((x,i)=>x+(hx(b[c])[i]-x)*t)))}}}
+const GP={x:16,y:22.7,r:12.2};
+function gp(deg,r){const a=deg*Math.PI/180;return [(GP.x+r*Math.cos(a)).toFixed(2),(GP.y-r*Math.sin(a)).toFixed(2)]}
+function ga(a0,a1){const [x0,y0]=gp(a0,GP.r),[x1,y1]=gp(a1,GP.r);return `M${x0} ${y0} A${GP.r} ${GP.r} 0 0 1 ${x1} ${y1}`}
+function nEnd(v){return gp(180-v*1.8,8.6)}
+function bigBadge(v){const [ic,bg,bd]=rColors(v);const [nx,ny]=nEnd(v);
+ return `<div class="bigrisk" id="bigrisk" style="background:${bg};border-color:${bd};color:${ic}"><svg viewBox="1.5 8 29 18" width="80" height="50" aria-hidden="true">
+ <path d="${ga(180,148)}" class="bseg"/><path d="${ga(124,56)}" class="bseg"/><path d="${ga(32,0)}" class="bseg"/>
+ <line id="bneedle" x1="${GP.x}" y1="${GP.y}" x2="${nx}" y2="${ny}" class="bneedle"/><circle cx="${GP.x}" cy="${GP.y}" r="2.3" fill="currentColor"/></svg>
+ <span class="bnum" id="bnum">${v}</span><span class="gdelta" id="gdelta"></span><div class="spark" id="spark"></div></div>`}
+function scoreModal(d,from,to,reason){closeLayer();log('score_modal',from+'->'+to);
+ const L=document.getElementById('layer');
+ L.innerHTML=`<div class="mblank" id="mb"><div class="modal smod" role="dialog" aria-modal="true" aria-labelledby="smt"><button class="x" data-m="x" aria-label="Close">${ICONS.x24}</button>
+ <!-- NEW: not yet in kit (success modal with the risk score badge, after Figma 18152:66483) -->
+ <span class="ic ic24 sok">${ICONS.success.replace(/#24A348/gi,'#17EA8F')}</span><div class="ttl" id="smt">Risk score lowered</div>
+ <div class="bwrap">${bigBadge(from)}</div>
+ <div class="txt">${reason} lowered ${d.name}’s risk score from ${from} to ${to}. Open alerts and risk flags add to the score, so resolving them lowers it.</div>
+ <button class="dsa" id="dsa" role="checkbox" aria-checked="true"><span class="cb on"></span>Don’t show this again</button>
+ <div class="btns"><button class="btn pri" data-m="ok">Got it</button></div></div></div>`;
+ const dsa=L.querySelector('#dsa');dsa.onclick=()=>{const on=dsa.getAttribute('aria-checked')!=='true';dsa.setAttribute('aria-checked',on);dsa.firstElementChild.classList.toggle('on',on);log('score_modal_dontshow',on?'checked':'unchecked')};
+ const close=()=>{const keep=dsa.getAttribute('aria-checked')==='true';S.scoreModalSeen=keep;log('score_modal_close',keep?'dont_show_again':'keep_showing');closeLayer()};L.querySelector('[data-m=x]').onclick=L.querySelector('[data-m=ok]').onclick=close;
+ const box=L.querySelector('#bigrisk'),nd=L.querySelector('#bneedle'),num=L.querySelector('#bnum'),dl=L.querySelector('#gdelta');
+ setTimeout(()=>tween(1800,t=>{const v=from+(to-from)*t;const [x,y]=nEnd(v);nd.setAttribute('x2',x);nd.setAttribute('y2',y);
+   const [ic,bg,bd]=rColors(v);box.style.color=ic;box.style.background=bg;box.style.borderColor=bd;num.textContent=Math.round(v)},()=>{
+  dl.textContent='−'+(from-to);dl.classList.add('on');num.classList.add('pop');burst(L.querySelector('#spark'))}),600*S.speed)}
+function burst(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#509aff','#17ea8f','#f9b12f','#a983ff','#ef71ea','#ffffff'];
+ for(let k=0;k<36;k++){const p=document.createElement('i');const ang=-Math.PI/2+(Math.random()-.5)*Math.PI*1.5;const sp=90+Math.random()*90;
+  const x=Math.cos(ang)*sp,y=Math.sin(ang)*sp;const w=4+Math.random()*4,h=k%4?w*1.8:w;
+  p.style.cssText=`--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--fall:${(y+120+Math.random()*60).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;width:${w}px;height:${h}px;background:${cols[k%cols.length]};border-radius:${k%4?1:50}%;animation-delay:${(Math.random()*90).toFixed(0)}ms`;el.appendChild(p)}
+ setTimeout(()=>el.innerHTML='',2200)}
+
 /* ================= ACTIONS ================= */
 const wait=ms=>new Promise(r=>setTimeout(r,ms*S.speed));
 function openId(id){S.id=id;S.view='narrow';S.ntab='exposure';S.sel=[];S.calc=null;S.q='';S.more={};S.nmore=false;S.tipReady=false;render();log('open_drawer',id);scheduleTip()}
@@ -665,8 +785,8 @@ function askSingle(d,a,to){if(to===a.status)return;const toL=ST[to][0];const fro
  modal({icon:icInfoBlue(),title:'Confirm alert status change',text:`Are you sure you want to change the status of this alert to ${toL}?${fromScore?' This change affects the risk score.':''}`,ok:'Change status',
   onOk:async done=>{await wait(900);done();
    if(S.sim==='single'||S.sim==='all'){toast({kind:'err',title:'Failed to change alert status',body:'The alert status couldn’t be changed. Please try again.'});log('status_fail_single','#'+a.n);return}
-   if(!ACTIVE(to))await animateOut([a.n]);setStatus(d,[a.n],to);render();
-   toast({title:`Alert status changed to ${toL}`,body:fromScore?'The risk score has been updated accordingly.':''});log('status_done_single',`#${a.n}->${to}`)}})}
+   const sc0=score(d);if(!ACTIVE(to))await animateOut([a.n]);setStatus(d,[a.n],to);render();
+   scoreFeedback(d,sc0,`${to==='closed'?'Closing':'Changing the status of'} this alert`,()=>toast({title:`Alert status changed to ${toL}`,body:fromScore?'The risk score has been updated accordingly.':''}));log('status_done_single',`#${a.n}->${to}`)}})}
 function askBulk(d,to){const toL=ST[to][0];const sel=S.sel.slice();const change=sel.filter(n=>d.alerts.find(x=>x.n===n).status!==to);const already=sel.length-change.length;
  log('status_pick_bulk',`${sel.length} sel -> ${to}`);
  const many=sel.length>1;
@@ -677,9 +797,9 @@ function askBulk(d,to){const toL=ST[to][0];const sel=S.sel.slice();const change=
   if(S.sim==='partial'&&change.length>1){const okN=[change[0]];const bad=change.slice(1);if(!ACTIVE(to))await animateOut(okN);setStatus(d,okN,to);S.sel=bad.slice();render();
    toast({kind:'err',title:'Some alerts statuses couldn’t be updated',body:`Updated the status of 1 of ${change.length} selected alerts. The other ${bad.length} couldn’t be updated. Please try again.`,action:'View failed alerts',sticky:true,
     onAction:()=>{S.sel=bad.filter(n=>ACTIVE(d.alerts.find(x=>x.n===n).status));S.flash=bad;S.wtab='alerts';render();log('view_failed','');const c=document.querySelector(`[data-card="${bad[0]}"]`);if(c)c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{S.flash=[]},1500)}});log('status_partial','');return}
-  if(!ACTIVE(to))await animateOut(change);setStatus(d,change,to);if(!affects(to))S.sel=[];render();
+  const sc0=score(d);if(!ACTIVE(to))await animateOut(change);setStatus(d,change,to);if(!affects(to))S.sel=[];render();
   const body=(change.length>1||many?`The status of ${change.length} selected alert${change.length>1?'s was':' was'} changed successfully.`:'')+(already?` ${already} ${already>1?'alerts were':'alert was'} already ${toL}.`:'')+(affects(to)?(change.length>1||many?' ':'')+'The risk score has been updated accordingly.':'');
-  toast({title:`Alert status changed to ${toL}`,body:body.trim()});log('status_done_bulk',`${change.length}->${to}`)}})}
+  scoreFeedback(d,sc0,`${to==='closed'?'Closing':'Changing the status of'} ${change.length} alert${change.length>1?'s':''}`,()=>toast({title:`Alert status changed to ${toL}`,body:body.trim()}));log('status_done_bulk',`${change.length}->${to}`)}})}
 async function calcImpact(d){const ns=S.sel.slice().sort((a,b)=>a-b);log('calc_impact',ns.join(','));S.calculating=true;const tok=S.calcTok=(S.calcTok||0)+1;render();await wait(1500);if(tok!==S.calcTok)return;S.calculating=false;S.calc={id:d.id,ns};render();}
 function askRem(d,f){log('remediation_click',f.k);
  const dis=f.act==='disable';
@@ -688,11 +808,11 @@ function askRem(d,f){log('remediation_click',f.k);
   text:dis?'This will block new sign-ins to services that use this account and may disrupt the user’s work or any applications and automated processes that depend on it. Existing sessions may remain active.'
           :'The user will be signed out of all apps and devices and must sign in again. Unsaved work in open sessions may be lost.',
   ok:dis?'Disable user':'Revoke sessions',okCls:'dng',onOk:async done=>{await wait(1200);done();
-   f.done=true;if(dis)d.status='Disabled';
+   const sc0=score(d);f.done=true;if(dis)d.status='Disabled';
    const a=d.alerts.find(x=>x.n===f.alert)||d.alerts[0];
    const t=new Date();const tm=[t.getHours(),t.getMinutes(),t.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':');
    a.actions.push({what:dis?'Disabled user':'Revoke session',by:ME,date:NOWDATE,time:tm,ok:true});
-   render();toast({title:dis?'User disabled':'Sessions revoked',body:`Recorded under Action taken on “${a.title}”.`});log('remediation_done',f.k)}})}
+   render();scoreFeedback(d,sc0,dis?'Disabling the user':'Revoking the sessions',()=>toast({title:dis?'User disabled':'Sessions revoked',body:`Recorded under Action taken on “${a.title}”.`}));log('remediation_done',f.k)}})}
 
 /* ================= EVENTS ================= */
 /* hovering an alert card in the wide drawer highlights its entities */
@@ -700,6 +820,12 @@ var hovN=null;
 function hoverAlert(n){if(n===hovN)return;hovN=n;const el=document.getElementById('entList');if(!el)return;el.querySelectorAll('.er.hot').forEach(r=>r.classList.remove('hot'));
  if(n==null){el.classList.remove('hov');return}const d=idn(S.id);const a=d&&d.alerts.find(x=>x.n===n);if(!a)return;
  const keys=new Set(CATS.flatMap(([k])=>a[k].map(v=>k+':'+v)));el.querySelectorAll('.er').forEach(r=>{if(keys.has(r.dataset.v))r.classList.add('hot')});el.classList.add('hov');log('alert_hover','#'+n)}
+/* table: risk score breakdown popover (fixed, so the scrolling grid doesn't clip it) */
+var bdCur=null;function hideBd(){bdCur=null;const f=document.getElementById('bdfloat');if(f)f.remove()}
+document.addEventListener('mouseover',e=>{const b=e.target.closest('#grid .risk[data-sid]');if(!b){if(bdCur)hideBd();return}if(bdCur===b)return;hideBd();bdCur=b;
+ const d=idn(b.dataset.sid);const f=document.createElement('div');f.id='bdfloat';f.innerHTML=breakdownHTML(d);document.body.appendChild(f);
+ const r=b.getBoundingClientRect(),h=f.offsetHeight;f.style.left=(r.right+8)+'px';f.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top+r.height/2-h/2))+'px';log('score_breakdown','table:'+d.id)});
+document.addEventListener('scroll',()=>{if(bdCur)hideBd()},true);document.addEventListener('click',()=>{if(bdCur)hideBd()},true);
 document.addEventListener('mouseover',e=>{if(S.view!=='wide')return;const c=e.target.closest('.ac.w[data-card]');hoverAlert(c?+c.dataset.card:null)});
 document.addEventListener('click',e=>{
  if(S.menu&&!e.target.closest('.menu')&&!e.target.closest('.sdd,.csbtn')){closeLayer()}
@@ -707,6 +833,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;const d=idn(S.id);
  switch(act){
   case 'close':log('close_drawer',S.view);S.view='table';S.id=null;S.sel=[];S.calc=null;render();break;
+  case 'inlx':S.inl[b.dataset.k]=true;log('inline_dismiss',b.dataset.k);render();break;
   case 'tipok':S.tipSeen=true;log('tip_dismiss','');render();break;
   case 'vimpact':{const n=+b.dataset.n;if(!S.tipSeen){S.tipSeen=true;log('tip_dismiss','via view impact')}log('investigate','alert #'+n);S.view='wide';S.wtab='alerts';S.sel=[n];S.flash=[n];calcImpact(d);setTimeout(()=>{const c=document.querySelector(`[data-card="${n}"]`);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},50);setTimeout(()=>{S.flash=[]},1500);break}
   case 'investigate':if(!S.tipSeen){S.tipSeen=true;log('tip_dismiss','via investigate')}log('investigate',b.dataset.src||'');S.view='wide';S.wtab=S.ntab==='exposure'?'alerts':S.ntab;render();break;
@@ -789,6 +916,7 @@ render();
   else if(k==='wtab'||k==='ntab')click(`[data-act=${k}][data-t=${v}]`);
   else if(k==='sel')click(`[data-act=sel][data-n="${v}"]`);
   else if(k==='at')click(`[data-act=at][data-n="${v}"]`);
+  else if(k==='dsa')click('#dsa');
   else if(k==='vimpact')click(`[data-act=vimpact][data-n="${v}"]`);
   else if(k==='flag')click(`[data-act=flag][data-k="${v}"]`);
   else if(k==='rem')click(`[data-act=rem][data-k="${v}"]`);
