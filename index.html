@@ -127,6 +127,7 @@ table.t{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:1110p
 .tag span{overflow:hidden;text-overflow:ellipsis}
 .tag.blue{background:#3a509b;border:1px solid #4563c3;color:#c8dfff}
 .tag.purple{background:#4847ac;border:1px solid #6461fa;color:#d7d7ff}
+.tag.natural{background:transparent;border:1px solid #54555f;color:#c0c0c4} /* DS3 Tag Natural Outline */
 .tag.grey{background:#42434e;color:var(--t2)}
 .sevmini{display:inline-flex;align-items:center;justify-content:center;width:20px;height:16px;border-radius:2px}
 .dt{font-size:10px;line-height:18px;color:var(--t2)}
@@ -245,17 +246,16 @@ table.t{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:1110p
 .tip[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);right:-12px;background:#54555f;color:var(--t1);font-size:14px;line-height:20px;padding:6px 12px;border-radius:4px;white-space:nowrap;z-index:50;box-shadow:0 8px 16px rgba(0,0,0,.24)}
 .more{display:inline-block;margin-top:12px;font-size:12px;line-height:14px;color:var(--link)}
 .rflist{display:flex;flex-direction:column;gap:0}
-.inl{display:flex;gap:24px;align-items:stretch;border-radius:4px;background:#3a3b46;margin-bottom:8px}
-.inl .bar{width:8px;border-radius:4px 0 0 4px;background:#006aff;flex:none}
-.inl .msg{flex:1;min-width:0;display:flex;gap:8px;align-items:flex-start;padding:8px 16px 8px 0}
-.inl .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.inl .tt{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:24px;font-weight:600;color:#fff}.inl .tt span{flex:1}
-.inl .bd{font-size:14px;line-height:20px;color:#c0c0c4}
-.inl .ix{padding:4px;border-radius:4px;display:flex;color:var(--t2);flex:none}
+.inl{display:flex;gap:12px;align-items:stretch;border-radius:4px;background:#3a3b46;margin-bottom:8px}
+.inl .bar{width:4px;border-radius:4px 0 0 4px;background:#006aff;flex:none}
+.inl .msg{flex:1;min-width:0;display:flex;gap:8px;align-items:flex-start;padding:8px 8px 8px 0}
+.inl .msg>.ic{width:16px;height:16px;display:flex;flex:none;margin-top:2px}.inl .msg>.ic svg{width:16px;height:16px}
+.inl .bd{flex:1;min-width:0;font-size:14px;line-height:20px;color:#c0c0c4}
+.inl .ix{padding:2px;border-radius:4px;display:flex;color:var(--t2);flex:none}
 .wnote .inl{margin-bottom:8px}
 .ac .top .tl{display:flex;align-items:center;gap:6px}
 .rchip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:4px;background:transparent;border:1px solid #54555f;color:#c0c0c4;font-size:12px;line-height:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tabb .tabtag{margin-left:8px;vertical-align:2px;background:transparent;border:1px solid rgba(80,154,255,.64);color:#509aff}
+.tabb .tabtag{margin-left:8px;vertical-align:2px;background:transparent;border:1px solid #54555f;color:#17ea8f} /* DS3 Tag Positive Outline */
 .risk{position:relative;transition:background .3s,border-color .3s}
 .risk.drop{animation:rpulse 1.2s ease-out}
 @keyframes rpulse{0%{box-shadow:0 0 0 0 rgba(23,234,143,.6)}70%{box-shadow:0 0 0 10px rgba(23,234,143,0)}100%{box-shadow:none}}
@@ -374,6 +374,7 @@ table.t{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:1110p
 .dl h4:first-child{margin-top:0}
 
 /* menus, modal, toast */
+.menu.wpts{width:216px}.mi .dpts{margin-left:auto;padding-left:12px;color:#17ea8f;font-size:12px;line-height:14px;white-space:nowrap}
 .menu{position:fixed;z-index:60;width:160px;background:var(--dd);border:1px solid var(--outline);border-radius:4px;padding:8px;box-shadow:0 8px 16px rgba(0,0,0,.24);display:flex;flex-direction:column;gap:4px}
 .mi{display:flex;align-items:center;gap:8px;min-height:28px;padding:2px 4px;border-radius:4px;color:var(--t2);font-size:14px;text-align:left;width:100%}
 .mi:hover:not(:disabled){background:rgba(255,255,255,.06)}
@@ -596,7 +597,7 @@ function idHeader(d,wide){const st=d.status==='Enabled'?`<span class="ic">${ICON
  if(!wide){h+=`<div style="display:flex;flex-direction:column;gap:8px;margin-top:-4px">
   <div class="row2"><span class="lab"><span class="caps">Type</span><span class="tag blue">${ic(d.typeIc)}<span>${d.type}</span></span></span><span class="vd"></span>
   <span class="lab" style="align-items:center"><span class="caps">Privilege level</span><span class="ptag ${d.priv==='Admin'?'':'u'}" style="margin-left:0">${d.priv==='Admin'?ic('admin'):ic('user16')}</span><span style="font-size:14px;line-height:22px">${d.privLabel}</span></span></div>
-  <div class="row2" style="gap:6px"><span class="caps">Groups</span>${d.groups.map(g=>`<span class="tag purple"><span>${g}</span></span>`).join('')}</div>
+  <div class="row2" style="gap:6px"><span class="caps">Groups</span>${d.groups.map(g=>`<span class="tag natural"><span>${g}</span></span>`).join('')}</div>
   <div class="dates"><div><span class="caps">Account creation date</span><span class="d1">${d.created[0]}</span><span class="d2">${d.created[1]} UTC</span></div><div><span class="caps">Last logon</span><span class="d1">${d.logon[0]}</span><span class="d2">${d.logon[1]} UTC</span></div></div></div>`}
  return h+(!wide?'':stripHTML(d,wide))}
 function impactCardHTML(d){const e=entities(d);
@@ -651,12 +652,11 @@ function narrowHTML(d){const act=activeAlerts(d);
  <div class="dhd">${idHeader(d,false)}</div>${impactCardHTML(d)}
  <div class="tabs"><button class="tabb ${S.ntab==='exposure'?'on':''}" data-act="ntab" data-t="exposure">Alerts</button><button class="tabb ${S.ntab==='flags'?'on':''}" data-act="ntab" data-t="flags">Risk flags${remTag(d)}</button><button class="tabb ${S.ntab==='details'?'on':''}" data-act="ntab" data-t="details">Identity details</button></div>
  <div class="dbody">${body}</div>${S.tipSeen||!S.tipReady?'':tipHTML()}`}
-const INLT={al:'Open or in-progress alerts affect the identity’s Risk Score',fl:'Risk flags affect the identity’s Risk Score'};
-const INL={al:'Closing alerts and completing remediation actions for Risk Flags will improve the identity’s Risk Score.',fl:'Risk flags are weaknesses an attacker could exploit, even without an active attack. Completing their remediation actions will improve the identity’s Risk Score.'};
-function inlineMsg(k){if(S.inl[k])return '';return `<!-- Figma "Inline" (DS3 Inline, Info) --><div class="inl" role="note"><span class="bar"></span><div class="msg"><span class="ic ic24">${ICONS.info_fill.replace(/#7D7E87/gi,'#006AFF')}</span><div class="tx"><div class="tt"><span>${INLT[k]}</span><button class="ix" data-act="inlx" data-k="${k}" aria-label="Dismiss">${ic('close16')}</button></div><div class="bd">${INL[k]}</div></div></div></div>`}
+const INL={al:'Open alerts add to the risk score. Closing or ignoring them lowers it.',fl:'Risk flags add to the risk score. Remediating them lowers it.'};
+function inlineMsg(k){if(S.inl[k])return '';return `<!-- DS3 Inline, Info, compact (no title) --><div class="inl" role="note"><span class="bar"></span><div class="msg"><span class="ic">${ICONS.info_fill.replace(/#7D7E87/gi,'#006AFF')}</span><div class="bd">${INL[k]}</div><button class="ix" data-act="inlx" data-k="${k}" aria-label="Dismiss">${ic('close16')}</button></div></div>`}
 function remTag(d){const n=d.flags.filter(f=>f.act&&!f.done).length;return n?`<span class="tag blue tabtag"><span>${n} remediation${n>1?'s':''} available</span></span>`:''}
 function tipHTML(){return `<div class="coach" role="dialog" aria-labelledby="tipT"><span class="new">New</span><div class="tt" id="tipT">Investigate impacted entities</div><div class="ents"><span>Hosts</span><span>IPs</span><span>Files</span><span>Processes</span></div><p>See which entities each alert affects. Select alerts to <b>calculate impact</b> for them only, or change their status at once.</p><div class="tb"><button class="ok" data-act="tipok">Got it</button></div></div>`}
-var tipTimer=null;function scheduleTip(){clearTimeout(tipTimer);S.tipReady=false;if(S.tipSeen)return;tipTimer=setTimeout(()=>{if(S.view!=='narrow'||S.tipSeen)return;S.tipReady=true;const b=document.querySelector('.dbody');if(b&&!document.querySelector('.coach')){b.parentElement.insertAdjacentHTML('beforeend',tipHTML());log('tip_shown','')}},2500)}
+var tipTimer=null;function scheduleTip(){clearTimeout(tipTimer);S.tipReady=false;if(S.tipSeen)return;tipTimer=setTimeout(()=>{if(S.view!=='narrow'||S.tipSeen)return;S.tipReady=true;const b=document.querySelector('.dbody');if(b&&!document.querySelector('.coach')){b.parentElement.insertAdjacentHTML('beforeend',tipHTML());log('tip_shown','')}},30000)} /* bubble appears 30s after the drawer opens */
 
 /* wide */
 function listBar(d){const act=activeAlerts(d);const n=S.sel.length;
@@ -697,8 +697,9 @@ function renderEnt(){hovN=null;const d=idn(S.id);const el=document.getElementByI
 
 /* ================= LAYER: menus & modals ================= */
 function closeLayer(){document.getElementById('layer').innerHTML='';document.querySelectorAll('.sdd.open,.csbtn.open').forEach(b=>b.classList.remove('open'));S.menu=null}
+const LOWERS=v=>v==='closed'||v==='ignored';
 function openMenu(anchor,items,onPick){closeLayer();anchor.classList.add('open');const r=anchor.getBoundingClientRect();
- const html=`<div class="menu" id="menu" style="top:${r.bottom+5}px;left:${Math.max(8,r.right-160)}px">${items.map(it=>`<button class="mi ${it.cur?'cur':''}" data-v="${it.v}" ${it.dis?`disabled title="${esc(it.dis)}"`:''}>${ic(ST[it.v][1])}${ST[it.v][0]}</button>`).join('')}</div>`;
+ const html=`<div class="menu ${items.some(x=>x.pts)?'wpts':''}" id="menu" style="top:${r.bottom+5}px;left:${Math.max(8,r.right-(items.some(x=>x.pts)?216:160))}px">${items.map(it=>`<button class="mi ${it.cur?'cur':''}" data-v="${it.v}" ${it.dis?`disabled title="${esc(it.dis)}"`:''}>${ic(ST[it.v][1])}${ST[it.v][0]}${it.pts?`<span class="dpts">−${it.pts} risk score</span>`:''}</button>`).join('')}</div>`;
  const L=document.getElementById('layer');L.innerHTML=html;
  if(anchor.classList.contains('csbtn')){const m=document.getElementById('menu');m.style.left=r.left+'px'}
  S.menu={anchor,at:Date.now()};
@@ -848,10 +849,10 @@ document.addEventListener('click',e=>{
   case 'selAll':{const act2=activeAlerts(d).map(a=>a.n);S.sel=S.sel.length===act2.length?[]:act2;log('select_all',S.sel.length);render();break}
   case 'clear':S.sel=[];S.calc=null;S.calculating=false;S.calcTok=(S.calcTok||0)+1;log('clear_selection','');render();break;
   case 'sdd':{e.stopPropagation();if(S.menu&&S.menu.anchor===b){closeLayer();return}const a=d.alerts.find(x=>x.n===+b.dataset.n);log('status_menu_open','#'+a.n);
-    openMenu(b,['open','inprog','closed','ignored'].map(v=>({v,cur:v===a.status})),v=>askSingle(d,a,v));break}
+    openMenu(b,['open','inprog','closed','ignored'].map(v=>({v,cur:v===a.status,pts:LOWERS(v)&&!LOWERS(a.status)?a.w:0})),v=>askSingle(d,a,v));break}
   case 'bulkdd':{e.stopPropagation();if(S.menu&&S.menu.anchor===b){closeLayer();return}log('bulk_menu_open',S.sel.length);
     const sts=S.sel.map(n=>d.alerts.find(x=>x.n===n).status);
-    openMenu(b,['open','inprog','closed','ignored'].map(v=>({v,dis:sts.every(s=>s===v)?`All selected alerts are already ${ST[v][0]}`:''})),v=>askBulk(d,v));break}
+    openMenu(b,['open','inprog','closed','ignored'].map(v=>({v,dis:sts.every(s=>s===v)?`All selected alerts are already ${ST[v][0]}`:'',pts:LOWERS(v)?S.sel.map(n=>d.alerts.find(x=>x.n===n)).filter(x=>!LOWERS(x.status)).reduce((t,x)=>t+x.w,0):0})),v=>askBulk(d,v));break}
   case 'calc':calcImpact(d);break;
   case 'calcReset':log('calc_reset','');S.calc=null;render();break;
   case 'more':S.more[b.dataset.k]=!S.more[b.dataset.k];log('entity_more',b.dataset.k);renderEnt();break;
