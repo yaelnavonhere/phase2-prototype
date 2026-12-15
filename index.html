@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Identities Usability Prototype</title>
+<title>Identities Usability Prototype v2</title>
 <meta name="claude:search" content="A clickable dark-theme prototype of a security console Identities page, used for usability testing. People open an identity from a table, review related alerts and risk flags in a side drawer, change alert status, calculate impact and run remediation. A hidden facilitator panel resets the session and logs interactions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -139,7 +139,17 @@ table.t{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:1110p
 /* ---------- drawer ---------- */
 .blanket{position:fixed;inset:0;background:rgba(30,31,44,.75);z-index:20}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:640px;background:var(--side);box-shadow:-4px 0 4px rgba(0,0,0,.12),0 8px 8px rgba(0,0,0,.24);z-index:21;display:flex;flex-direction:column;transition:width .28s cubic-bezier(.2,.7,.2,1)}
-.drawer.wide{width:1010px;max-width:100vw} /* fixed width at every resolution 1366–1920 */
+.drawer.wide{width:1010px;max-width:100vw}
+.drawer.grow{animation:dgrow .28s cubic-bezier(.2,.7,.2,1)}.drawer.shrink{animation:dshrink .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes dgrow{from{width:640px}to{width:1010px}}@keyframes dshrink{from{width:1010px}to{width:640px}}
+@media (prefers-reduced-motion:reduce){.drawer.grow,.drawer.shrink{animation:none}}
+.blanket[data-act]{cursor:pointer}
+.ac.w{cursor:pointer}.ac.w.foc{box-shadow:0 0 0 1px var(--primary);background:rgba(0,106,255,.08)}
+.bkbtn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:4px;background:var(--btn2);color:#fff;font-size:14px}.bkbtn:hover{background:#494a55}.bkbtn .ic{color:#fff}
+.clbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 8px 0 12px;border-radius:4px;color:var(--t1);font-size:14px}.clbtn:hover{background:rgba(255,255,255,.06)}
+.aimp{display:flex;align-items:center;gap:12px;height:24px;margin-top:2px;font-size:12px;color:var(--t2)}
+.aimp .caps{margin-right:-4px}.aimp .ai{display:inline-flex;align-items:center;gap:4px}.aimp .ai b{color:var(--t1);font-weight:600}
+.aimp .vimp2{display:inline-flex;align-items:center;gap:2px;margin-left:auto;font-size:12px;color:var(--link)}.aimp .vimp2:hover{text-decoration:underline} /* fixed width at every resolution 1366–1920 */
 .dbar{height:49px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid var(--div);background:var(--side)}
 .dbar .t{padding:0 16px;font-size:14px;color:var(--t1)}
 .dbar .r{display:flex;align-items:center;gap:0}
@@ -428,6 +438,101 @@ table.t{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:1110p
 .fac .row{display:flex;gap:6px;flex-wrap:wrap}
 .fac .note{color:var(--t3);font-size:12px}
 .task-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:89;background:rgba(42,43,55,.92);border:1px solid #42434e;border-radius:20px;padding:6px 16px;font-size:13px;color:var(--t1);direction:rtl;max-width:70vw;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+
+/* ===== v2 ===== */
+.tag.purple{background:transparent;border:1px solid #6461fa;color:#c5c4ff}
+.v2b{flex:1;min-height:0;overflow:auto;padding-bottom:24px}
+.goal2{padding:16px 24px 12px;font-size:14px;line-height:20px;color:var(--t2)}.goal2 b{color:#17ea8f;font-weight:600}
+.sumr{display:flex;align-items:center;gap:14px;white-space:nowrap;padding:8px 8px 8px 12px;margin:0 24px;border-radius:6px;background:var(--stage)}
+.sumr .k{font-size:14px;font-weight:600}.sumr .i{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--t2)}.sumr .i b{color:var(--t1)}.sumr .sp{flex:1}.sumr .lbtn{margin:0;padding:0 10px}
+.sumr .lbtn:disabled{opacity:.4;cursor:default}
+.v2l{padding:16px 24px 0;display:flex;flex-direction:column;gap:8px}
+.rm{background:var(--stage);border-radius:6px}.rm.o{background:rgba(255,255,255,.06)}
+.rmh{display:flex;align-items:center;gap:12px;padding:12px 8px 12px 12px;cursor:pointer;border-radius:6px}.rm:not(.o) .rmh:hover{background:rgba(255,255,255,.04)}
+.rm.rdone .rmh{cursor:default}.rm.rdone .rmh:hover{background:none}.rm.rdone b{color:var(--t2)!important}
+.rmh .ch{width:24px;height:24px;color:var(--t2);flex:none;display:flex;align-items:center;justify-content:center}.rmh .ch svg{width:16px;height:16px}
+.rmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rmt b{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}.rmt span{font-size:12px;line-height:16px;color:var(--t2)}.rmt .why{color:var(--t3)}
+.pts{font-size:14px;line-height:20px;color:#17ea8f;white-space:nowrap}
+.rbtn{min-width:76px;height:32px;padding:0 12px;border-radius:4px;background:var(--btn2);color:#fff;font-size:14px;white-space:nowrap}.rbtn:hover{background:#494a55}
+.okic{width:20px;height:20px}
+.rmb{padding:0 12px 8px 12px;display:flex;flex-direction:column}
+.isub{display:flex;align-items:center;gap:6px;padding:12px 0 4px;font-size:10px;line-height:18px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--t3);border-top:1px solid var(--div)}
+.isub .dot{width:6px;height:6px;border-radius:50%;background:var(--crit);box-shadow:0 0 0 3px rgba(246,27,68,.2)}
+.isub .ring{width:6px;height:6px;border-radius:50%;border:1px solid var(--t3)}
+.fi{padding:12px 0 12px 12px;border-left:2px solid var(--crit);display:flex;flex-direction:column;gap:8px;margin:4px 0;transition:opacity .3s}
+.fi.high{border-color:var(--high)}.fi.medium{border-color:var(--med)}.fi.low{border-color:var(--low)}
+.fi.gone{opacity:.55}
+.fi+.fi{margin-top:8px}
+.fi .top,.fi .ah{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.fi .ty{font-size:10px;line-height:18px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--t3)}.fi .ti,.fx .ti{font-size:14px;line-height:20px;font-weight:600}
+.fi .acts{margin-top:4px}
+.fi.hit{background:rgba(80,154,255,.10)}
+.fi.leaving{opacity:0;transition:opacity .3s}
+.fx{padding:12px 0 12px 12px;border-left:2px dashed #54555f;display:flex;flex-direction:column;gap:8px;margin:4px 0}
+.fxm{display:flex;align-items:center;gap:8px}
+.sevo{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 8px 0 4px;border-radius:2px;font-size:10px;line-height:18px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;background:transparent;border:1px solid}
+.sevo.critical{color:#ffa4a5;border-color:#7a3448}.sevo.medium{color:#ffe2b0;border-color:#7a5d3a}.sevo.high{color:#ffab81;border-color:#7a4235}.sevo.low{color:#fff5b7;border-color:#6a6440}
+.imp3{display:flex;flex-direction:column;gap:4px;margin-top:4px;padding-left:20px}
+.imp3 dl{display:grid;grid-template-columns:116px 1fr;gap:2px 12px;font-size:12px;line-height:18px}
+.imp3 dt{color:var(--t3)}.imp3 dd{color:var(--t2);min-width:0}
+.emore{font-size:12px;line-height:18px;color:var(--link)}.emore:hover{text-decoration:underline}
+.ilk{font-size:12px;color:var(--link);display:inline-flex;align-items:center;gap:2px}.ilk:hover{text-decoration:underline}
+.grp{font-size:12px;color:var(--t3);padding:12px 0 0;display:flex;align-items:center;gap:8px}
+/* modal */
+#amodal{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#amodal:empty{display:none}
+.ambg{position:absolute;inset:0;background:rgba(30,31,44,.75);pointer-events:auto}
+.amod{position:relative;width:min(1200px,calc(100vw - 80px));height:min(760px,calc(100vh - 64px));background:#30313d;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.3);pointer-events:auto}
+.amh{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 24px;border-bottom:1px solid var(--div)}.amh .t{font-size:20px;line-height:28px;flex:1}
+.amb{flex:1;display:flex;min-height:0}
+.aml{flex:1;min-width:0;padding:16px 24px 0;display:flex;flex-direction:column;gap:8px}
+.aml .ac.w:has(.cb.on){box-shadow:0 0 0 1px var(--primary);background:rgba(0,106,255,.08)}
+.aml .alist{flex:1;min-height:0;overflow:auto;padding:2px 2px 16px;margin:0 -2px}.aml .ac{flex:none}
+.mtb{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:6px;background:#322f50;border:1px solid var(--tab);flex:none}
+.mtb.idle{background:transparent;border-color:transparent;padding-left:12px}
+.mtb .mt1{font-size:14px;color:var(--t1);flex:1}.mtb.idle .mt1{flex:none;font-weight:600}.mtb .hint{font-size:12px;color:var(--t3)}
+.amr{width:440px;flex:none;border-left:1px solid var(--div);padding:16px 24px 0;display:flex;flex-direction:column;gap:10px;background:rgba(30,31,44,.35);min-height:0}
+.amrt{font-size:16px;line-height:24px;font-weight:600}
+.istrip{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:14px;padding:10px 12px;border-radius:6px;background:var(--stage);font-size:14px;color:var(--t2);transition:background .2s}.istrip b{color:var(--t1)}.istrip .i{display:inline-flex;align-items:center;gap:6px}
+.istrip.calc{background:rgba(0,106,255,.12);box-shadow:inset 0 0 0 1px rgba(0,106,255,.4)}
+.cnote{font-size:12px;color:var(--t2);display:flex;gap:8px;align-items:center;min-height:20px}.cnote button{color:var(--link);font-size:12px}
+.amr .entin{flex:1;min-height:0;margin:0 -8px;padding:0 8px 16px}
+.amf{display:flex;align-items:center;gap:12px;padding:12px 24px;border-top:1px solid var(--div)}.amf .sp{flex:1}
+/* ===== v2.1 · Figma review 15.12 ===== */
+.goal2{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.gchip{display:inline-flex;align-items:center;height:26px;padding:2px 4px;border-radius:4px;border:1px solid;font-size:14px;line-height:22px}
+.gchip.r0{background:rgba(183,33,54,.16);border-color:#9e2b36;color:#ffa4a5}
+.gchip.r1{background:#402930;border-color:#a3401a;color:#ffab81}
+.gchip.r2{background:#3f3533;border-color:#b17c25;color:#ffe2b0}
+.gchip.r3{background:#1d3e3d;border-color:#197862;color:#70d598}
+.goal2 .arr{display:inline-flex;width:16px;height:16px;color:#ededee}.goal2 .arr svg{width:16px;height:16px}
+.sumr .lbtn.ol{height:24px;padding:0 8px;margin:0}
+.v2l{gap:0}
+.rm,.rm.o{background:none;border-radius:0;border-bottom:1px solid var(--div)}
+.rmh{padding:12px 8px 12px 0;border-radius:0}.rm:not(.o) .rmh:hover{background:rgba(255,255,255,.03)}
+.rmb{padding:0 12px 12px 0}
+.v2l .grp{margin-top:8px}
+.fi{padding:12px;background:var(--stage);border-radius:0 4px 4px 0}
+.fi+.fi{margin-top:8px}
+.fx{padding:12px 0 12px 12px;border-left:0;background:var(--stage);border-radius:4px}
+.isev{display:inline-flex;align-items:center;gap:4px;height:20px;padding:1px 6px;border-radius:2px;border:1px solid rgba(255,255,255,.12);font-size:10px;line-height:18px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:#c0c0c4;flex:none}
+.isev i{width:8px;height:8px;border-radius:50%;background:#ff7475}.isev.high i{background:#ff8e58}.isev.medium i{background:#ffba42}.isev.low i{background:#ffec71}
+.mtb,.mtb.idle{background:transparent;border-color:transparent}
+.istrip.calc{background:var(--stage);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:8px}
+.istrip{border-radius:8px}
+.aml .ac.w:has(.cb.on){background:var(--stage)}
+.amr{width:49%;background:none}
+
+.istrip{flex-direction:column;align-items:stretch;gap:4px;padding:8px 12px;background:var(--stage);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.istrip .isr{display:flex;align-items:center;gap:12px;white-space:nowrap}.istrip .k{font-size:14px;font-weight:600;color:var(--t1)}
+.istrip .vdv{width:1px;height:20px;background:var(--div)}
+.istrip .cnote{min-height:18px}
+.rmb .isub:first-child{border-top:0;padding-top:0}
+
+.aml .ac.w.foc{box-shadow:0 0 0 1px var(--primary);background:var(--stage)}
+.cnote .cnt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cnote .cn1{font-weight:400;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#amodal .aml .ac.w{cursor:pointer}#amodal .aml .ac.w:not(.foc):hover{background:rgba(255,255,255,.06)}
+
 </style>
 </head>
 <body>
@@ -528,6 +633,38 @@ const IDENTITIES=[
 // every identity's baseline points live in its risk flags, so the breakdown is Alerts + Risk flags
 IDENTITIES.forEach(d=>{if(!d.base||!d.flags.length)return;const nf=d.flags.filter(f=>f.w==null);const tgt=nf.length?nf:[d.flags[d.flags.length-1]];
  const per=Math.floor(d.base/tgt.length);tgt.forEach((f,i)=>{f.w=(f.w||0)+per+(i===0?d.base-per*tgt.length:0)});d.base=0});
+
+/* ===== v2: remediations. The risk score is the sum of live remediations, plus open alerts with no remediation, plus a baseline. ===== */
+const DIS_TXT='This will block new sign-ins to services that use this account and may disrupt the user’s work or any applications and automated processes that depend on it. Existing sessions may remain active.';
+const REV_TXT='The user will be signed out of all apps and devices and must sign in again. Unsaved work in open sessions may be lost.';
+const REMDEF={
+ iw:{base:10,ow:{5:8},rems:[
+  {k:'dis',t:'Disable user',b:'Disable',fl:['cc'],al:[1,2],w:27,disable:true,why:'Credentials were dumped and reused. Disabling blocks the account until the password is reset.',q:'Are you sure you want to disable “Isaac Williams” user?',body:DIS_TXT,ok:'Disable user',done:'User disabled',act:'Disabled user'},
+  {k:'rev',t:'Revoke all sessions',b:'Revoke',fl:['ip'],al:[4],w:16,why:'2 sessions are active from a Tor exit node.',q:'Are you sure you want to revoke all sessions for “Isaac Williams”?',body:REV_TXT,ok:'Revoke sessions',done:'Sessions revoked',act:'Revoke session'},
+  {k:'iso',t:'Isolate host WIN-FS-02',b:'Isolate',fl:[],al:[3],w:14,why:'The attacker moved laterally through this host. Isolating it stops the spread.',q:'Are you sure you want to isolate WIN-FS-02?',body:'The host will be disconnected from the network, except for its connection to Cynet. People working on this host will lose network access.',ok:'Isolate host',done:'Host isolated',act:'Isolated host WIN-FS-02'},
+  {k:'kill',t:'Kill process mimikatz.exe',b:'Kill',fl:[],al:[1,2],w:9,why:'A credential-theft tool is still running on 2 hosts.',q:'Are you sure you want to kill mimikatz.exe?',body:'The process will be stopped on WIN-DC-01 and WIN-FS-02.',ok:'Kill process',done:'Process killed',act:'Killed process mimikatz.exe'},
+  {k:'pwx',t:'Enforce password expiration',b:'Enforce',fl:['pw'],al:[],w:6,why:'This privileged password never expires, so stolen credentials stay valid.',q:'Are you sure you want to enforce password expiration for “Isaac Williams”?',body:'The account will be removed from the “Password never expires” exception. The user will need to change the password at the next sign-in.',ok:'Enforce expiration',done:'Password expiration enforced',act:'Enforced password expiration'}]},
+ ls:{base:20,ow:{},rems:[
+  {k:'rot',t:'Rotate the local admin password',b:'Rotate',fl:['np'],al:[1],w:18,why:'The password hasn’t changed since 2021, and the account is under a brute-force attack.',q:'Are you sure you want to rotate the password for “Local Support”?',body:'A new random password will be set and stored in LAPS. Anyone using the current password will be signed out.',ok:'Rotate password',done:'Password rotated',act:'Rotated password'},
+  {k:'dsh',t:'Disable shared account',b:'Disable',fl:['sh'],al:[3],w:15,disable:true,why:'6 people use this account, and it was used for remote desktop from an unusual location.',q:'Are you sure you want to disable “Local Support” user?',body:DIS_TXT,ok:'Disable user',done:'User disabled',act:'Disabled user'},
+  {k:'ksv',t:'Kill process svc_upd.exe',b:'Kill',fl:[],al:[2],w:12,why:'A suspicious service is still running on WIN-HD-04.',q:'Are you sure you want to kill svc_upd.exe?',body:'The process will be stopped on WIN-HD-04 and its service will be removed.',ok:'Kill process',done:'Process killed',act:'Killed process svc_upd.exe'},
+  {k:'bip',t:'Block IP 45.155.205.233',b:'Block',fl:[],al:[1,3],w:8,why:'Brute-force and remote desktop attempts came from this IP.',q:'Are you sure you want to block 45.155.205.233?',body:'All traffic from this IP to your environment will be blocked.',ok:'Block IP',done:'IP blocked',act:'Blocked IP 45.155.205.233'}]},
+ ps:{base:10,ow:{},rems:[
+  {k:'pim',t:'Move Global Administrator to PIM',b:'Move',fl:['pd'],al:[2],w:12,why:'The admin role is permanent with no approval, and admin group membership changed recently.',q:'Are you sure you want to move Global Administrator to an eligible PIM assignment for “Priya Sharma”?',body:'The user will need to request activation, with approval, each time they use the role.',ok:'Move to PIM',done:'Role moved to PIM',act:'Moved role to PIM'},
+  {k:'rsp',t:'Reset service account passwords',b:'Reset',fl:[],al:[1],w:12,why:'Tickets for service accounts were requested, likely for offline cracking.',q:'Are you sure you want to reset the passwords of the targeted service accounts?',body:'Services that use these accounts will need the new passwords.',ok:'Reset passwords',done:'Passwords reset',act:'Reset service account passwords'},
+  {k:'rvs',t:'Revoke all sessions',b:'Revoke',fl:['ss'],al:[],w:8,why:'1 session is active from an unmanaged device.',q:'Are you sure you want to revoke all sessions for “Priya Sharma”?',body:REV_TXT,ok:'Revoke sessions',done:'Sessions revoked',act:'Revoke session'}]},
+ et:{base:5,ow:{2:4},rems:[
+  {k:'cdl',t:'Switch to constrained delegation',b:'Switch',fl:['ud'],al:[],w:8,why:'Unconstrained delegation lets attackers impersonate this account to any service.',q:'Are you sure you want to switch “Emma Thompson” to constrained delegation?',body:'Services that rely on unconstrained delegation for this account may stop working until they are configured.',ok:'Switch delegation',done:'Delegation switched',act:'Switched to constrained delegation'},
+  {k:'bip2',t:'Block IP 103.151.42.8',b:'Block',fl:[],al:[1],w:6,why:'A password spray came from this IP.',q:'Are you sure you want to block 103.151.42.8?',body:'All traffic from this IP to your environment will be blocked.',ok:'Block IP',done:'IP blocked',act:'Blocked IP 103.151.42.8'}]},
+};
+/* identities without hand-written remediations get generated ones, so every row opens */
+function genRems(d){const rems=[];
+ d.flags.forEach(f=>{const dis=f.act==='disable',rev=f.act==='revoke';rems.push({k:'f_'+f.k,t:dis?'Disable user':rev?'Revoke all sessions':'Fix '+f.title.charAt(0).toLowerCase()+f.title.slice(1),b:dis?'Disable':rev?'Revoke':'Fix',fl:[f.k],al:f.alert?[f.alert]:[],w:f.w||5,disable:dis,why:f.desc,q:dis?`Are you sure you want to disable “${d.name}” user?`:rev?`Are you sure you want to revoke all sessions for “${d.name}”?`:`Are you sure you want to fix “${f.title}”?`,body:dis?DIS_TXT:rev?REV_TXT:f.rec,ok:dis?'Disable user':rev?'Revoke sessions':'Fix',done:dis?'User disabled':rev?'Sessions revoked':'Risk flag fixed',act:dis?'Disabled user':rev?'Revoke session':'Fixed '+f.title})});
+ const used=new Set(rems.flatMap(r=>r.al));const idA=d.alerts.filter(a=>!used.has(a.n)&&a.kind==='Identity alert');
+ if(idA.length)rems.push({k:'g_pw',t:'Reset password',b:'Reset',fl:[],al:idA.map(a=>a.n),w:idA.reduce((s,a)=>s+a.w,0),why:`${idA[0].title} targeted this account.`,q:`Are you sure you want to reset the password for “${d.name}”?`,body:'The user will need to set a new password at the next sign-in. Active sessions will end.',ok:'Reset password',done:'Password reset',act:'Reset password'});
+ d.alerts.filter(a=>!used.has(a.n)&&a.kind!=='Identity alert').forEach(a=>{const h=(a.hosts||[])[0]||'the host';rems.push({k:'g_'+a.n,t:'Isolate host '+h,b:'Isolate',fl:[],al:[a.n],w:a.w,why:`${a.title} was detected on this host.`,q:`Are you sure you want to isolate ${h}?`,body:'The host will be disconnected from the network, except for its connection to Cynet.',ok:'Isolate host',done:'Host isolated',act:'Isolated host '+h})});
+ return {base:d.base,ow:{},rems}}
+IDENTITIES.forEach(d=>{const r=REMDEF[d.id]||genRems(d);d.base=r.base;d.rems=r.rems.map(x=>({...x,done:false}));d.alerts.forEach(a=>{a.ow=r.ow[a.n]||0})});
 let DATA=JSON.parse(JSON.stringify(IDENTITIES));
 const VM=location.hash.match(/v=(\w+)/);
 IDENTITIES.forEach(d=>d.status='Enabled');DATA.forEach(d=>d.status='Enabled');
@@ -536,15 +673,22 @@ const idn=id=>DATA.find(d=>d.id===id);
 const activeAlerts=d=>d.alerts.filter(a=>ACTIVE(a.status));
 const openFlags=d=>d.flags.filter(f=>!f.done);
 const alertPts=d=>activeAlerts(d).reduce((s,a)=>s+a.w,0),flagPts=d=>openFlags(d).reduce((s,f)=>s+(f.w||0),0);
-const score=d=>Math.min(100,d.base+alertPts(d)+flagPts(d));
-const riskChip=w=>w?`<!-- DS3 Tag: Natural, Outline, S (node 23830:93252) --><span class="rchip" title="Adds ${w} points to the identity's risk score">+${w} risk score</span>`:'';
+const alertOf=(d,n)=>d.alerts.find(a=>a.n===n);
+const remLive=(d,r)=>!r.done&&(r.fl.length>0||r.al.some(n=>ACTIVE(alertOf(d,n).status)));
+const remRefs=d=>new Set((d.rems||[]).flatMap(r=>r.al));
+const reviewAlerts=d=>activeAlerts(d).filter(a=>!remRefs(d).has(a.n));
+const remPts=d=>(d.rems||[]).filter(r=>remLive(d,r)).reduce((s,r)=>s+r.w,0),revPts=d=>reviewAlerts(d).reduce((s,a)=>s+(a.ow||0),0);
+const score=d=>d.rems?Math.min(100,d.base+remPts(d)+revPts(d)):Math.min(100,d.base+alertPts(d)+flagPts(d));
+/* how much the score drops if these alerts are closed */
+function dropIf(d,ns){const keep=ns.map(n=>[alertOf(d,n),alertOf(d,n).status]);const s0=score(d);keep.forEach(([a])=>a.status='closed');const s1=score(d);keep.forEach(([a,st])=>a.status=st);return s0-s1}
+const riskChip=w=>false&&w?`<!-- DS3 Tag: Natural, Outline, S (node 23830:93252) --><span class="rchip" title="Adds ${w} points to the identity's risk score">+${w} risk score</span>`:'';
 const rcls=s=>s>=80?0:s>=60?1:s>=40?2:3;
 const riskBadge=(s,id)=>`<span class="risk r${rcls(s)}" ${id?`data-sid="${id}"`:''}>${ic('risk'+rcls(s),'ic32')}<span>${s}</span></span>`;
 function scopeAlerts(d){const act=activeAlerts(d);return S.calc&&S.calc.id===d.id?act.filter(a=>S.calc.ns.includes(a.n)):act}
 function entities(d){const out={hosts:[],ips:[],files:[],procs:[]};scopeAlerts(d).forEach(a=>CATS.forEach(([k])=>a[k].forEach(v=>{if(!out[k].includes(v))out[k].push(v)})));return out}
 
 /* ================= STATE ================= */
-const S={inl:{},v:VM?VM[1]:'',view:'table',id:null,ntab:'exposure',wtab:'alerts',sel:[],calc:null,calculating:false,q:'',more:{},at:[],flags:[],nmore:false,sim:'none',speed:1,startTab:null,flash:[]};
+const S={inl:{},am:false,ropen:[],emore:[],gone:[],v:VM?VM[1]:'',view:'table',id:null,ntab:'exposure',wtab:'alerts',sel:[],calc:null,calculating:false,q:'',more:{},at:[],flags:[],nmore:false,sim:'none',speed:1,startTab:null,flash:[]};
 function resetAll(){DATA=JSON.parse(JSON.stringify(IDENTITIES));Object.assign(S,{view:'table',id:null,ntab:'exposure',wtab:'alerts',sel:[],calc:null,calculating:false,q:'',more:{},at:[],flags:[],nmore:false,flash:[],tipSeen:false,scoreModalSeen:false,inl:{}});closeLayer();document.getElementById('toasts').innerHTML='';render();}
 
 /* ================= LOG (for usability sessions) ================= */
@@ -604,17 +748,17 @@ function impactCardHTML(d){const e=entities(d);
  return `<!-- Figma 18122:40422 "Impact strip" --><div class="icard"><div class="ich"><div class="icl"><span class="ict">Impact</span><span class="icsub">Entities affected by this identity’s alerts.</span></div>
  <button class="lbtn ol icbtn" data-act="investigate" data-src="card"><span class="ic">${BINOCULARS}</span>Investigate impact</button></div>
  <div class="icits">${CATS.map(([k,l,i])=>`<button class="icit" data-act="investigate" data-src="count-${k}">${ic(i)}<span>${l}</span><b>${e[k].length}</b></button>`).join('<span class="icsep"></span>')}</div></div>`}
-function breakdownHTML(d){const a=alertPts(d),f=flagPts(d),b=d.base,t=score(d);const W=v=>Math.round(v/Math.max(t,1)*100);
+function breakdownHTML(d){if(!d.rems)return '';const r=remPts(d),v=revPts(d),b=d.base,t=score(d);const W=x=>Math.round(x/Math.max(t,1)*100);const n=d.rems.filter(x=>remLive(d,x)).length,rv=reviewAlerts(d).length;
  return `<!-- NEW: not yet in kit (score breakdown popover) --><div class="bdpop" role="tooltip"><div class="bdh"><span>Risk score</span><b>${t}</b><span class="of">/ 100</span></div>
- <div class="bdbar"><i style="width:${W(a)}%;background:#ff4842"></i><i style="width:${W(f)}%;background:#f99d2f"></i>${b?`<i style="width:${W(b)}%;background:#7d7e87"></i>`:''}</div>
- <div class="bdrow"><span class="dot" style="background:#ff4842"></span>Open alerts (${activeAlerts(d).length})<b>${a}</b></div>
- <div class="bdrow"><span class="dot" style="background:#f99d2f"></span>Risk flags (${openFlags(d).length})<b>${f}</b></div>
+ <div class="bdbar"><i style="width:${W(r)}%;background:#ff4842"></i><i style="width:${W(v)}%;background:#f99d2f"></i>${b?`<i style="width:${W(b)}%;background:#7d7e87"></i>`:''}</div>
+ <div class="bdrow"><span class="dot" style="background:#ff4842"></span>Open remediations (${n})<b>${r}</b></div>
+ ${rv?`<div class="bdrow"><span class="dot" style="background:#f99d2f"></span>Alerts to review (${rv})<b>${v}</b></div>`:''}
  ${b?`<div class="bdrow"><span class="dot" style="background:#7d7e87"></span>Baseline<b>${b}</b></div>`:''}</div>`}
 function stripHTML(d,wide){const e=entities(d);const calc=S.calc&&S.calc.id===d.id;
  const items=CATS.map(([k,l,i])=>`<span class="it">${ic(i)}${l} <b>${S.calculating?'–':e[k].length}</b></span>`).join('<span class="sep"></span>');
  let rt='';
  if(S.calculating) rt=`<span class="rt ld"><span class="spin"></span>Calculating impact...</span>`;
- else if(calc) rt=`<span class="rt">Calculated on ${S.calc.ns.length} selected alert${S.calc.ns.length>1?'s':''} (${S.calc.ns.map(n=>'#'+n).join(', ')})<button class="link" data-act="calcReset">Back to default</button></span>`;
+ else if(calc) rt=`<span class="rt">Calculated on ${S.calc.ns.length} selected alert${S.calc.ns.length>1?'s':''}<button class="link" data-act="calcReset">Back to default</button></span>`;
  return `<div class="strip ${calc&&!S.calculating?'calc':''}" id="strip"><span class="k">Impact</span>${items}${rt}</div>`}
 function statusDD(a){const [l,i]=ST[a.status];return `<button class="sdd" data-act="sdd" data-n="${a.n}">${ic(i)}${l}<span class="ic">${ICONS.chev_down.replace(/currentColor/g,'#fff')}</span></button>`}
 function actionTaken(a){return `<div class="at"><span class="caps">Action taken</span>${a.actions.map(x=>`<div class="atr"><span class="w">${x.what}${x.target?'':''}</span>
@@ -622,10 +766,11 @@ function actionTaken(a){return `<div class="at"><span class="caps">Action taken<
  ${dtime(x.date,x.time)}<span class="st ${x.ok?'':'tip'}" ${x.ok?'':`data-tip="${esc(x.why)}"`}><span class="ic">${x.ok?ICONS.ok:ICONS.fail}</span>${x.ok?'Succeeded':'Failed'}</span></div>`).join('')}</div>`}
 function alertCard(d,a,wide){const open=S.at.includes(d.id+':'+a.n);const sel=S.sel.includes(a.n);
  const atBtn=a.actions.length?`<button class="atl" data-act="at" data-n="${a.n}">${open?'Hide':'Show'} action taken<span class="ic">${(open?ICONS.chev_up:ICONS.chev_down).replace(/currentColor/g,'#509AFF')}</span></button>`:'';
- return `<div class="ac ${a.sev} ${wide?'w':''} ${S.flash.includes(a.n)?'flash':''}" data-card="${a.n}">${wide?`<span class="cb ${sel?'on':''}" data-act="sel" data-n="${a.n}" role="checkbox" aria-checked="${sel}">${ICONS.checkbox}</span>`:''}
+ return `<div class="ac ${a.sev} ${wide?'w':''} ${wide&&S.focus===a.n?'foc':''} ${S.flash.includes(a.n)?'flash':''}" data-card="${a.n}">${wide?`<span class="cb ${sel?'on':''}" data-act="sel" data-n="${a.n}" role="checkbox" aria-checked="${sel}">${ICONS.checkbox}</span>`:''}
  <div class="main"><div class="top"><span class="tl"><span class="sev ${a.sev}">${a.sev}</span>${riskChip(a.w)}</span>${dtime(a.date,a.time)}</div>
  <div class="ah"><div class="d"><div class="ty">${a.kind}</div><div class="ti" title="${esc(a.title)}">${a.title}</div></div>
  <span class="prev ${a.prevented?'ok':'no'}"><span class="ic">${a.prevented?ICONS.shield_ok:ICONS.shield_no}</span>${a.prevented?'Prevented by Cynet':'Not mitigated'}</span></div>
+ ${wide?'':`<!-- PROPOSAL: per-alert impact --><div class="aimp"><span class="caps">Impact</span>${CATS.filter(([k])=>a[k].length).map(([k,l,i])=>`<span class="ai">${ic(i)}<b>${a[k].length}</b></span>`).join('')}<button class="vimp2" data-act="vimpact" data-n="${a.n}">Investigate impact<span class="ic">${ICONS.chev_right.replace(/currentColor/g,'#509AFF')}</span></button></div>`}
  <div class="acts">${open?'':atBtn}<span class="sp"></span>${statusDD(a)}</div>
  ${open?actionTaken(a)+`<div class="acts">${atBtn}</div>`:''}</div></div>`}
 function flagsHTML(d){return `<div class="rflist">`+d.flags.map(f=>{const o=S.flags.includes(d.id+':'+f.k);const done=f.done;const [si,sl]=SRC[f.src];
@@ -641,22 +786,71 @@ function detailsHTML(d){const x=d.details;return `<dl class="dl"><h4>Identity</h
 <h4>Authentication</h4><dt>MFA</dt><dd>${x.mfa}</dd><dt>Password last set</dt><dd>${x.pwd}</dd><dt>Last logon</dt><dd>${d.logon[0]} ${d.logon[1]} UTC</dd><dt>Account creation date</dt><dd>${d.created[0]} ${d.created[1]} UTC</dd><dt>Associated devices</dt><dd>${x.devices}</dd></dl>`}
 
 /* narrow */
-function narrowHTML(d){const act=activeAlerts(d);
- const body=S.ntab==='exposure'?`<div class="nx scroll" id="sc_n">
- <div class="sect"><h3>Related Alerts</h3><span class="count">${act.length}</span><span class="sp"></span><button class="vlink" data-act="viewAlerts">View Alerts</button></div>${inlineMsg('al')}
- <div class="alist">${act.length?act.map(a=>alertCard(d,a,false)).join(''):`<div class="none" style="color:var(--t3)">No open alerts for this identity.</div>`}</div>
- </div>`
- :S.ntab==='flags'?`<div class="nx scroll" id="sc_nf">${inlineMsg('fl')}${flagsHTML(d)}</div>`
- :`<div class="details scroll" id="sc_nd">${detailsHTML(d)}</div>`;
+const CHR=()=>ICONS.chev_right,CHD=()=>ICONS.chev_down.replace(/currentColor/g,'#EDEDEE');
+const plural=(n,w)=>n+' '+w+(n>1?'s':'');
+const remDesc=r=>[r.al.length?plural(r.al.length,'alert'):'',r.fl.length?plural(r.fl.length,'risk flag'):''].filter(Boolean).join(' · ');
+const gchip=v=>`<span class="gchip r${rcls(v)}">${v}</span>`;
+const ARR='<svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function impHTML(a){return `<div class="imp3"><span class="caps">Impact</span><dl>${CATS.filter(([k])=>a[k].length).map(([k,l])=>{const key=S.id+':'+a.n+':'+k;const all=S.emore.includes(key);const list=all?a[k]:a[k].slice(0,3);
+ return `<dt>${l}</dt><dd>${list.map(esc).join(', ')}${a[k].length>3?` <button class="emore" data-act="emore" data-k="${key}">${all?'Show less':`+${a[k].length-3} more`}</button>`:''}</dd>`}).join('')}</dl></div>`}
+const SEVIC={critical:'sev_crit',high:'sev_high',medium:'sev_med',low:'sev_low'};
+function flagItem(f){const [si,sl]=SRC[f.src];return `<div class="fx"><div class="fxm"><span class="isev ${f.sev}"><i></i>${f.sev}</span><span class="tag blue" style="flex:none">${ic(si)}<span>${sl}</span></span></div>
+ <div class="ti">${f.title}</div><div class="rfd">${f.desc}</div>
+ <div class="fxm"><span class="lab9">MITRE tags</span>${f.mitre.map(m=>`<span class="tag grey" style="flex:none"><span>${m}</span></span>`).join('')}</div></div>`}
+function alertItem(d,a){const st=ACTIVE(a.status);return `<div class="fi ${a.sev} ${st?'':'gone'}" data-card="${a.n}"><div class="top"><span class="sev ${a.sev}">${a.sev}</span>${dtime(a.date,a.time)}</div>
+ <div class="ah"><div><div class="ty">${a.kind}</div><div class="ti">${a.title}</div></div><span class="prev ${a.prevented?'ok':'no'}"><span class="ic">${a.prevented?ICONS.shield_ok:ICONS.shield_no}</span>${a.prevented?'Prevented by Cynet':'Not mitigated'}</span></div>
+ ${a.actions.length?actionTaken(a):''}${impHTML(a)}
+ <div class="acts"><button class="ilk" data-act="vimpact" data-n="${a.n}">Investigate impact<span class="ic">${CHR().replace(/currentColor/g,'#509AFF')}</span></button><span class="sp"></span>${statusDD(a)}</div></div>`}
+function remRow(d,r){const open=S.ropen.includes(S.id+':'+r.k);
+ return `<div class="rm ${open?'o':''}"><div class="rmh" data-act="rtog" data-k="${r.k}"><div class="rmt"><b>${r.t}</b><span class="why">${r.why}</span><span>${remDesc(r)}</span></div><span class="pts">−${r.w} risk score</span><button class="rbtn" data-act="rapply" data-k="${r.k}">${r.b}</button><span class="ch">${open?CHD():CHR()}</span></div>
+ ${open?`<div class="rmb">${r.al.length?`<div class="isub"><span class="dot"></span>Active threats · ${plural(r.al.length,'alert')}</div>${r.al.map(n=>alertItem(d,alertOf(d,n))).join('')}`:''}${r.fl.length?`<div class="isub"><span class="ring"></span>Exposures · ${plural(r.fl.length,'risk flag')}</div>${r.fl.map(k=>flagItem(d.flags.find(f=>f.k===k))).join('')}`:''}</div>`:''}</div>`}
+function narrowHTML(d){
+ let body;
+ if(S.ntab==='details') body=`<div class="details scroll" id="sc_nd">${detailsHTML(d)}</div>`;
+ else{const live=d.rems.filter(r=>remLive(d,r)).sort((a,b)=>b.w-a.w);const past=d.rems.filter(r=>!remLive(d,r)&&!S.gone.includes(d.id+':'+r.k));const rv=reviewAlerts(d);
+  const after=score(d)-remPts(d);const all=activeAlerts(d);const E={};CATS.forEach(([k])=>{E[k]=[];all.forEach(a=>a[k].forEach(v=>{if(!E[k].includes(v))E[k].push(v)}))});
+  const rvOpen=S.ropen.includes(S.id+':_rev');
+  body=`<div class="v2b scroll" id="sc_n">
+  <div class="goal2">${live.length?`<span>Apply all ${plural(live.length,'remediation')} to lower the risk score from </span>${gchip(score(d))}<span class="arr">${ARR}</span>${gchip(after)}`:'All remediations are applied.'}</div>
+  <div class="sumr"><span class="k">Impact</span>${all.length?CATS.map(([k,l,i])=>`<span class="i">${ic(i)}${l} <b>${E[k].length}</b></span>`).join(''):'<span class="i">No open alerts</span>'}<span class="sp"></span><button class="lbtn ol" data-act="amopen" ${all.length?'':'disabled'}>Manage alerts</button></div>
+  <div class="v2l">${live.map(r=>remRow(d,r)).join('')}
+  ${rv.length?`<div class="grp">No remediation available</div><div class="rm ${rvOpen?'o':''}"><div class="rmh" data-act="rtog" data-k="_rev"><div class="rmt"><b>${plural(rv.length,'alert')} to review</b><span class="why">No remediation applies. Close or ignore ${rv.length>1?'them':'it'} if ${rv.length>1?'they aren’t':'it isn’t'} relevant.</span></div>${revPts(d)?`<span class="pts">−${revPts(d)} risk score</span>`:''}<span class="ch">${rvOpen?CHD():CHR()}</span></div>
+   ${rvOpen?`<div class="rmb"><div class="isub"><span class="dot"></span>Active threats · ${plural(rv.length,'alert')}</div>${rv.map(a=>alertItem(d,a)).join('')}</div>`:''}</div>`:''}
+  ${past.length?`<div class="grp">Applied</div>${past.map(r=>`<div class="rm rdone"><div class="rmh"><span class="ic okic">${ICONS.st_closed.replace(/currentColor/g,'#17EA8F')}</span><div class="rmt"><b>${r.t}</b><span class="why">${r.done?`${r.done===true?'Applied':r.done}. Lowered the risk score by ${r.w}.`:'No longer needed. Its related alerts are closed.'}</span></div></div></div>`).join('')}`:''}
+  </div></div>`}
  return `<div class="dbar"><span class="t">Identity details</span><span class="r"><button class="xbtn" data-act="close" title="Close">${ic('close24')}</button></span></div>
- <div class="dhd">${idHeader(d,false)}</div>${impactCardHTML(d)}
- <div class="tabs"><button class="tabb ${S.ntab==='exposure'?'on':''}" data-act="ntab" data-t="exposure">Alerts</button><button class="tabb ${S.ntab==='flags'?'on':''}" data-act="ntab" data-t="flags">Risk flags${remTag(d)}</button><button class="tabb ${S.ntab==='details'?'on':''}" data-act="ntab" data-t="details">Identity details</button></div>
- <div class="dbody">${body}</div>${S.tipSeen||!S.tipReady?'':tipHTML()}`}
+ <div class="dhd">${idHeader(d,false)}</div>
+ <div class="tabs"><button class="tabb ${S.ntab!=='details'?'on':''}" data-act="ntab" data-t="rem">Remediations</button><button class="tabb ${S.ntab==='details'?'on':''}" data-act="ntab" data-t="details">Identity details</button></div>
+ <div class="dbody">${body}</div>`}
+/* ---------- Manage alerts modal ---------- */
+function amHTML(d){const act=activeAlerts(d);const n=S.sel.length;const e=entities(d);const calc=S.calc&&S.calc.id===d.id;
+ const bar=n?`<div class="mtb"><span class="cb ${n===act.length?'on':'mid'}" data-act="selAll" role="checkbox" aria-checked="${n===act.length?'true':'mixed'}">${ICONS.checkbox}</span><span class="mt1">${n} of ${act.length} alerts selected</span>
+  <button class="cibtn" data-act="calc">Calculate impact</button><button class="csbtn" data-act="bulkdd">Change status<span class="ic">${ICONS.chev_down.replace(/currentColor/g,'#EDEDEE')}</span></button><button class="clr" data-act="clear">${ic('close16')}Clear</button></div>`
+  :`<div class="mtb idle"><span class="cb" data-act="selAll" role="checkbox" aria-checked="false">${ICONS.checkbox}</span><span class="mt1">${plural(act.length,'open alert')}</span><span class="hint">Select alerts to calculate their impact or change their status.</span></div>`;
+ return `<div class="ambg" data-act="amclose" data-src="blanket"></div><div class="amod" role="dialog" aria-modal="true" aria-labelledby="amt"><div class="amh"><span class="t" id="amt">Alerts · ${d.name}</span><button class="xbtn" data-act="amclose" data-src="x" aria-label="Close">${ic('close24')}</button></div>
+ <div class="amb"><div class="aml">${bar}<div class="alist scroll" id="sc_am">${act.length?act.map(a=>alertCard(d,a,true)).join(''):`<div class="none" style="color:var(--t3);padding:8px 12px">No open alerts.</div>`}</div></div>
+ <div class="amr">
+  <div class="istrip ${calc&&!S.calculating?'calc':''}"><div class="isr"><span class="k">Impact</span>${CATS.map(([k,l,i])=>`<span class="i">${ic(i)}${l} <b>${S.calculating?'–':e[k].length}</b></span>`).join('<span class="vdv"></span>')}</div>
+  <div class="cnote">${S.calculating?'<span class="spin"></span>Calculating impact...':calc?`${S.calc.ns.length===1?`<span class="cnt">Calculated on <b class="cn1">${esc(alertOf(d,S.calc.ns[0]).title)}</b></span>`:`Calculated on ${plural(S.calc.ns.length,'selected alert')}`}<button data-act="calcReset">Back to all alerts</button>`:`All ${plural(act.length,'open alert')}`}</div></div>
+  <div class="entin scroll" id="sc_ame">${needsSearch(d)||S.q?`<div class="esrch"><label class="f">${ic('search')}<input id="esearch" placeholder="Search entity" value="${esc(S.q)}" autocomplete="off"></label></div>`:''}<div id="entList">${entHTML(d)}</div></div></div></div>
+ <div class="amf"><span class="sp"></span><button class="btn pri" data-act="amclose" data-src="done">Done</button></div></div>`}
+function renderAM(){let w=document.getElementById('amodal');const d=S.id&&idn(S.id);
+ if(!S.am||!d){if(w)w.innerHTML='';return}
+ if(!w){w=document.createElement('div');w.id='amodal';document.body.appendChild(w)}
+ const keep={};['sc_am','sc_ame'].forEach(id=>{const el=document.getElementById(id);if(el)keep[id]=el.scrollTop});
+ w.innerHTML=amHTML(d);['sc_am','sc_ame'].forEach(id=>{const el=document.getElementById(id);if(el&&keep[id]!=null)el.scrollTop=keep[id]})}
+function amClose(src){log('alerts_modal_close',src);S.am=false;S.sel=[];S.focus=null;S.calc=null;S.calculating=false;S.calcTok=(S.calcTok||0)+1;S.q='';S.more={};render()}
+function askRem2(d,r){log('remediation_click',r.k);
+ modal({drawerOnly:true,center:true,icon:`<span class="ic ic24">${ICONS.modal_err}</span>`,title:r.q,text:r.body,ok:r.ok,okCls:'dng',onOk:async done=>{await wait(1200);done();
+  const sc0=score(d);r.done='Applied';r.fl.forEach(k=>{const f=d.flags.find(x=>x.k===k);if(f)f.done=true});if(r.disable)d.status='Disabled';
+  const t=new Date();const tm=[t.getHours(),t.getMinutes(),t.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':');
+  r.al.forEach(n=>alertOf(d,n).actions.push({what:r.act,by:ME,date:NOWDATE,time:tm,ok:true}));
+  render();scoreFeedback(d,sc0,`Applying “${r.t}”`,()=>toast({title:r.doneMsg,body:r.al.length?`Recorded under Action taken on ${plural(r.al.length,'related alert')}.`:''}));log('remediation_done',r.k)}})}
 const INL={al:'Open alerts add to the risk score. Closing or ignoring them lowers it.',fl:'Risk flags add to the risk score. Remediating them lowers it.'};
 function inlineMsg(k){if(S.inl[k])return '';return `<!-- DS3 Inline, Info, compact (no title) --><div class="inl" role="note"><span class="bar"></span><div class="msg"><span class="ic">${ICONS.info_fill.replace(/#7D7E87/gi,'#006AFF')}</span><div class="bd">${INL[k]}</div><button class="ix" data-act="inlx" data-k="${k}" aria-label="Dismiss">${ic('close16')}</button></div></div>`}
 function remTag(d){const n=d.flags.filter(f=>f.act&&!f.done).length;return n?`<span class="tag blue tabtag"><span>${n} remediation${n>1?'s':''} available</span></span>`:''}
 function tipHTML(){return `<div class="coach" role="dialog" aria-labelledby="tipT"><span class="new">New</span><div class="tt" id="tipT">Investigate impacted entities</div><div class="ents"><span>Hosts</span><span>IPs</span><span>Files</span><span>Processes</span></div><p>See which entities each alert affects. Select alerts to <b>calculate impact</b> for them only, or change their status at once.</p><div class="tb"><button class="ok" data-act="tipok">Got it</button></div></div>`}
-var tipTimer=null;function scheduleTip(){clearTimeout(tipTimer);S.tipReady=false;if(S.tipSeen)return;tipTimer=setTimeout(()=>{if(S.view!=='narrow'||S.tipSeen)return;S.tipReady=true;const b=document.querySelector('.dbody');if(b&&!document.querySelector('.coach')){b.parentElement.insertAdjacentHTML('beforeend',tipHTML());log('tip_shown','')}},30000)} /* bubble appears 30s after the drawer opens */
+var tipTimer=null;function scheduleTip(){return;clearTimeout(tipTimer);S.tipReady=false;if(S.tipSeen)return;tipTimer=setTimeout(()=>{if(S.view!=='narrow'||S.tipSeen)return;S.tipReady=true;const b=document.querySelector('.dbody');if(b&&!document.querySelector('.coach')){b.parentElement.insertAdjacentHTML('beforeend',tipHTML());log('tip_shown','')}},30000)} /* bubble appears 30s after the drawer opens */
 
 /* wide */
 function listBar(d){const act=activeAlerts(d);const n=S.sel.length;
@@ -676,7 +870,7 @@ function wideHTML(d){const act=activeAlerts(d);let body='';
  ${S.calculating?`<div class="ovl"><span class="spin big"></span>Calculating impact...</div>`:''}</div></div></div>`;
  else if(S.wtab==='flags') body=`<div class="wflags scroll" id="sc_wf">${inlineMsg('fl')}${flagsHTML(d)}</div>`;
  else body=`<div class="details scroll" id="sc_wd">${detailsHTML(d)}</div>`;
- return `<div class="dbar"><button class="lbtn back" data-act="back"><span class="ic">${ICONS.arrow_left}</span>Back to overview</button><button class="xbtn" data-act="close" title="Close">${ic('close24')}</button></div>
+ return `<div class="dbar"><button class="bkbtn" data-act="back"><span class="ic">${ICONS.arrow_left}</span>Back to summary</button><button class="clbtn" data-act="close">Close${ic('close16')}</button></div>
  <div class="dhd">${idHeader(d,true)}</div><div style="height:16px;flex:none"></div>
  <div class="tabs"><button class="tabb ${S.wtab==='alerts'?'on':''}" data-act="wtab" data-t="alerts">Alerts &amp; impact</button><button class="tabb ${S.wtab==='flags'?'on':''}" data-act="wtab" data-t="flags">Risk flags${remTag(d)}</button><button class="tabb ${S.wtab==='details'?'on':''}" data-act="wtab" data-t="details">Identity details</button></div>
  <div class="dbody">${body}</div>`}
@@ -687,13 +881,13 @@ function render(){hovN=null;const keep={};SCROLLERS.forEach(id=>{const el=docume
  const focus=document.activeElement&&document.activeElement.id==='esearch';
  const d=S.id&&idn(S.id);
  let html=pageHTML();
- if(d&&S.view!=='table'){html+=(S.view==='wide'?'<div class="blanket"></div>':'')+`<aside class="drawer ${S.view==='wide'?'wide':''}" id="drawer">${S.view==='wide'?wideHTML(d):narrowHTML(d)}</aside>`}
- document.getElementById('app').innerHTML=html;
+ if(d&&S.view!=='table'){html+=(S.view==='wide'?'<div class="blanket" data-act="back" data-src="blanket" title="Back to summary"></div>':'')+`<aside class="drawer ${S.view==='wide'?'wide':''} ${S.anim||''}" id="drawer">${S.view==='wide'?wideHTML(d):narrowHTML(d)}</aside>`}
+ document.getElementById('app').innerHTML=html;S.anim='';if(S.view==='wide'&&S.focus)hoverAlert(S.focus,true);
  SCROLLERS.forEach(id=>{const el=document.getElementById(id);if(el&&keep[id]!=null)el.scrollTop=keep[id]});
  if(focus){const i=document.getElementById('esearch');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
- renderTaskPill();
+ renderTaskPill();renderAM();
 }
-function renderEnt(){hovN=null;const d=idn(S.id);const el=document.getElementById('entList');if(el)el.innerHTML=entHTML(d)}
+function renderEnt(){hovN=null;const d=idn(S.id);const el=document.getElementById('entList');if(el)el.innerHTML=entHTML(d);if(S.view==='wide'&&S.focus)hoverAlert(S.focus,true)}
 
 /* ================= LAYER: menus & modals ================= */
 function closeLayer(){document.getElementById('layer').innerHTML='';document.querySelectorAll('.sdd.open,.csbtn.open').forEach(b=>b.classList.remove('open'));S.menu=null}
@@ -754,7 +948,7 @@ function scoreModal(d,from,to,reason){closeLayer();log('score_modal',from+'->'+t
  <!-- NEW: not yet in kit (success modal with the risk score badge, after Figma 18152:66483) -->
  <span class="ic ic24 sok">${ICONS.success.replace(/#24A348/gi,'#17EA8F')}</span><div class="ttl" id="smt">Risk score lowered</div>
  <div class="bwrap">${bigBadge(from)}</div>
- <div class="txt">${reason} lowered ${d.name}’s risk score from ${from} to ${to}. Open alerts and risk flags add to the score, so resolving them lowers it.</div>
+ <div class="txt">${reason} lowered ${d.name}’s risk score from ${from} to ${to}. Each remediation you apply lowers the score.</div>
  <button class="dsa" id="dsa" role="checkbox" aria-checked="true"><span class="cb on"></span>Don’t show this again</button>
  <div class="btns"><button class="btn pri" data-m="ok">Got it</button></div></div></div>`;
  const dsa=L.querySelector('#dsa');dsa.onclick=()=>{const on=dsa.getAttribute('aria-checked')!=='true';dsa.setAttribute('aria-checked',on);dsa.firstElementChild.classList.toggle('on',on);log('score_modal_dontshow',on?'checked':'unchecked')};
@@ -771,9 +965,10 @@ function burst(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matche
 
 /* ================= ACTIONS ================= */
 const wait=ms=>new Promise(r=>setTimeout(r,ms*S.speed));
-function openId(id){S.id=id;S.view='narrow';S.ntab='exposure';S.sel=[];S.calc=null;S.q='';S.more={};S.nmore=false;S.tipReady=false;render();log('open_drawer',id);scheduleTip()}
+function hidePast(id){const d0=id&&idn(id);if(d0&&d0.rems)d0.rems.forEach(r=>{if(!remLive(d0,r)&&!S.gone.includes(id+':'+r.k))S.gone.push(id+':'+r.k)})}
+function openId(id){if(S.id&&S.id!==id)hidePast(S.id);S.id=id;S.focus=null;S.am=false;S.view='narrow';S.ntab='rem';S.ropen=S.ropen.filter(k=>!k.startsWith(id+':'));S.sel=[];S.calc=null;S.q='';S.more={};S.nmore=false;S.tipReady=false;render();log('open_drawer',id);scheduleTip()}
 /* cards that leave the list (Closed/Ignored) slide out and collapse before the list re-renders */
-async function animateOut(ns){const cards=ns.map(n=>document.querySelector(`[data-card="${n}"]`)).filter(Boolean);
+async function animateOut(ns){const root=S.am?document.getElementById('amodal'):document;const cards=ns.map(n=>root.querySelector(`[data-card="${n}"]`)).filter(Boolean);
  if(!cards.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  cards.forEach(c=>{c.style.height=c.offsetHeight+'px';c.classList.add('hit')});await new Promise(r=>setTimeout(r,350));
  cards.forEach(c=>{void c.offsetHeight;c.classList.add('leaving')});await new Promise(r=>setTimeout(r,420))}
@@ -801,7 +996,7 @@ function askBulk(d,to){const toL=ST[to][0];const sel=S.sel.slice();const change=
   const sc0=score(d);if(!ACTIVE(to))await animateOut(change);setStatus(d,change,to);if(!affects(to))S.sel=[];render();
   const body=(change.length>1||many?`The status of ${change.length} selected alert${change.length>1?'s was':' was'} changed successfully.`:'')+(already?` ${already} ${already>1?'alerts were':'alert was'} already ${toL}.`:'')+(affects(to)?(change.length>1||many?' ':'')+'The risk score has been updated accordingly.':'');
   scoreFeedback(d,sc0,`${to==='closed'?'Closing':'Changing the status of'} ${change.length} alert${change.length>1?'s':''}`,()=>toast({title:`Alert status changed to ${toL}`,body:body.trim()}));log('status_done_bulk',`${change.length}->${to}`)}})}
-async function calcImpact(d){const ns=S.sel.slice().sort((a,b)=>a-b);log('calc_impact',ns.join(','));S.calculating=true;const tok=S.calcTok=(S.calcTok||0)+1;render();await wait(1500);if(tok!==S.calcTok)return;S.calculating=false;S.calc={id:d.id,ns};render();}
+async function calcImpact(d,only){const ns=(only||S.sel).slice().sort((a,b)=>a-b);log('calc_impact',ns.join(','));S.calculating=true;const tok=S.calcTok=(S.calcTok||0)+1;render();await wait(1500);if(tok!==S.calcTok)return;S.calculating=false;S.calc={id:d.id,ns};render();}
 function askRem(d,f){log('remediation_click',f.k);
  const dis=f.act==='disable';
  modal({drawerOnly:S.view==='narrow',center:true,icon:`<span class="ic ic24">${ICONS.modal_err}</span>`,
@@ -818,65 +1013,74 @@ function askRem(d,f){log('remediation_click',f.k);
 /* ================= EVENTS ================= */
 /* hovering an alert card in the wide drawer highlights its entities */
 var hovN=null;
-function hoverAlert(n){if(n===hovN)return;hovN=n;const el=document.getElementById('entList');if(!el)return;el.querySelectorAll('.er.hot').forEach(r=>r.classList.remove('hot'));
+function hoverAlert(n,quiet){if(n!=null&&S.calc&&S.calc.id===S.id&&!S.calc.ns.includes(n))n=null;if(n===hovN)return;hovN=n;const el=document.getElementById('entList');if(!el)return;el.querySelectorAll('.er.hot').forEach(r=>r.classList.remove('hot'));
  if(n==null){el.classList.remove('hov');return}const d=idn(S.id);const a=d&&d.alerts.find(x=>x.n===n);if(!a)return;
- const keys=new Set(CATS.flatMap(([k])=>a[k].map(v=>k+':'+v)));el.querySelectorAll('.er').forEach(r=>{if(keys.has(r.dataset.v))r.classList.add('hot')});el.classList.add('hov');log('alert_hover','#'+n)}
+ const keys=new Set(CATS.flatMap(([k])=>a[k].map(v=>k+':'+v)));el.querySelectorAll('.er').forEach(r=>{if(keys.has(r.dataset.v))r.classList.add('hot')});el.classList.add('hov');if(!quiet&&n!==S.focus)log('alert_hover','#'+n)}
 /* table: risk score breakdown popover (fixed, so the scrolling grid doesn't clip it) */
 var bdCur=null;function hideBd(){bdCur=null;const f=document.getElementById('bdfloat');if(f)f.remove()}
 document.addEventListener('mouseover',e=>{const b=e.target.closest('#grid .risk[data-sid]');if(!b){if(bdCur)hideBd();return}if(bdCur===b)return;hideBd();bdCur=b;
  const d=idn(b.dataset.sid);const f=document.createElement('div');f.id='bdfloat';f.innerHTML=breakdownHTML(d);document.body.appendChild(f);
  const r=b.getBoundingClientRect(),h=f.offsetHeight;f.style.left=(r.right+8)+'px';f.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top+r.height/2-h/2))+'px';log('score_breakdown','table:'+d.id)});
 document.addEventListener('scroll',()=>{if(bdCur)hideBd()},true);document.addEventListener('click',()=>{if(bdCur)hideBd()},true);
-document.addEventListener('mouseover',e=>{if(S.view!=='wide')return;const c=e.target.closest('.ac.w[data-card]');hoverAlert(c?+c.dataset.card:null)});
+document.addEventListener('mouseover',e=>{if(S.view!=='wide'&&!S.am)return;const c=e.target.closest('.ac.w[data-card]');hoverAlert(c?+c.dataset.card:(S.focus||null))});
 document.addEventListener('click',e=>{
  if(S.menu&&!e.target.closest('.menu')&&!e.target.closest('.sdd,.csbtn')){closeLayer()}
- const row=e.target.closest('[data-row]');if(row&&!document.querySelector('.blanket')){openId(row.dataset.row);return}
+ const row=e.target.closest('[data-row]');if(row&&!S.am&&!document.querySelector('.blanket')){openId(row.dataset.row);return}
+ if(S.am){const mc=e.target.closest('#amodal .ac.w[data-card]');if(mc&&!e.target.closest('[data-act],button,.tip,.menu')){const d=idn(S.id);const n=+mc.dataset.card;if(S.sel.length){S.sel=S.sel.includes(n)?S.sel.filter(x=>x!==n):[...S.sel,n];log('select',S.sel.join(','));render()}else if(S.focus===n){S.focus=null;S.calc=null;S.calculating=false;S.calcTok=(S.calcTok||0)+1;log('alert_focus','off');render()}else{S.focus=n;log('alert_focus','#'+n);calcImpact(d,[n])}return}}
+ const fc=S.am?null:e.target.closest('.ac.w[data-card]');if(fc&&!e.target.closest('[data-act],button,.tip')){const n=+fc.dataset.card;S.focus=S.focus===n?null:n;log('alert_focus',S.focus?'#'+n:'off');render();return}
  const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;const d=idn(S.id);
  switch(act){
-  case 'close':log('close_drawer',S.view);S.view='table';S.id=null;S.sel=[];S.calc=null;render();break;
+  case 'rtog':{if(e.target.closest('[data-act=rapply]'))return;const k=S.id+':'+b.dataset.k;const op=!S.ropen.includes(k);S.ropen=op?[...S.ropen,k]:S.ropen.filter(x=>x!==k);log(op?'rem_expand':'rem_collapse',b.dataset.k);render();break}
+  case 'rapply':{e.stopPropagation();askRem2(d,d.rems.find(r=>r.k===b.dataset.k));break}
+  case 'emore':{const k=b.dataset.k;const op=!S.emore.includes(k);S.emore=op?[...S.emore,k]:S.emore.filter(x=>x!==k);log('alert_entities_more',k);render();break}
+  case 'amopen':log('alerts_modal_open','manage_alerts');S.am=true;S.sel=[];S.calc=null;S.q='';S.more={};render();break;
+  case 'amclose':amClose(b.dataset.src||'');break;
+  case 'close':log('close_drawer',S.view);hidePast(S.id);S.focus=null;S.am=false;S.view='table';S.id=null;S.sel=[];S.calc=null;render();break;
   case 'inlx':S.inl[b.dataset.k]=true;log('inline_dismiss',b.dataset.k);render();break;
   case 'tipok':S.tipSeen=true;log('tip_dismiss','');render();break;
-  case 'vimpact':{const n=+b.dataset.n;if(!S.tipSeen){S.tipSeen=true;log('tip_dismiss','via view impact')}log('investigate','alert #'+n);S.view='wide';S.wtab='alerts';S.sel=[n];S.flash=[n];calcImpact(d);setTimeout(()=>{const c=document.querySelector(`[data-card="${n}"]`);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},50);setTimeout(()=>{S.flash=[]},1500);break}
-  case 'investigate':if(!S.tipSeen){S.tipSeen=true;log('tip_dismiss','via investigate')}log('investigate',b.dataset.src||'');S.view='wide';S.wtab=S.ntab==='exposure'?'alerts':S.ntab;render();break;
-  case 'back':log('back_to_overview','');S.view='narrow';S.ntab=S.wtab==='alerts'?'exposure':S.wtab;S.sel=[];render();break;
+  case 'vimpact':{const n=+b.dataset.n;log('alerts_modal_open','alert #'+n);S.am=true;S.sel=[];S.focus=n;S.calc=null;S.q='';S.more={};calcImpact(d,[n]);setTimeout(()=>{const c=document.querySelector(`#amodal [data-card="${n}"]`);if(c)c.scrollIntoView({block:'nearest'})},80);break}
+  case 'investigate':if(!S.tipSeen){S.tipSeen=true;log('tip_dismiss','via investigate')}log('investigate',b.dataset.src||'');S.anim='grow';S.view='wide';S.wtab=S.ntab==='exposure'?'alerts':S.ntab;render();break;
+  case 'back':log('back_to_summary',b.dataset.src||'button');S.focus=null;S.anim='shrink';S.view='narrow';S.ntab=S.wtab==='alerts'?'exposure':S.wtab;S.sel=[];render();break;
   case 'ntab':S.ntab=b.dataset.t;log('tab_narrow',S.ntab);render();break;
   case 'wtab':S.wtab=b.dataset.t;log('tab_wide',S.wtab);render();break;
   case 'nmore':S.nmore=!S.nmore;log('narrow_show_more',S.nmore);render();break;
   case 'at':{const k=S.id+':'+b.dataset.n;S.at=S.at.includes(k)?S.at.filter(x=>x!==k):[...S.at,k];log('action_taken_toggle',k);render();break}
   case 'flag':{if(e.target.closest('[data-act=rem]'))return;const k=S.id+':'+b.dataset.k;const opening=!S.flags.includes(k);S.flags=opening?[...S.flags,k]:S.flags.filter(x=>x!==k);log('flag_toggle',k);render();if(opening){const el=document.querySelector(`[data-act=flag][data-k="${b.dataset.k}"]`);if(el)el.parentElement.scrollIntoView({block:'nearest',behavior:'smooth'})}break}
   case 'rem':{e.stopPropagation();askRem(d,d.flags.find(f=>f.k===b.dataset.k));break}
-  case 'sel':{const n=+b.dataset.n;S.sel=S.sel.includes(n)?S.sel.filter(x=>x!==n):[...S.sel,n];log('select',S.sel.join(','));render();break}
+  case 'sel':{const n=+b.dataset.n;S.focus=null;S.sel=S.sel.includes(n)?S.sel.filter(x=>x!==n):[...S.sel,n];log('select',S.sel.join(','));render();break}
   case 'selAll':{const act2=activeAlerts(d).map(a=>a.n);S.sel=S.sel.length===act2.length?[]:act2;log('select_all',S.sel.length);render();break}
-  case 'clear':S.sel=[];S.calc=null;S.calculating=false;S.calcTok=(S.calcTok||0)+1;log('clear_selection','');render();break;
+  case 'clear':S.sel=[];if(S.am)S.focus=null;S.calc=null;S.calculating=false;S.calcTok=(S.calcTok||0)+1;log('clear_selection','');render();break;
   case 'sdd':{e.stopPropagation();if(S.menu&&S.menu.anchor===b){closeLayer();return}const a=d.alerts.find(x=>x.n===+b.dataset.n);log('status_menu_open','#'+a.n);
-    openMenu(b,['open','inprog','closed','ignored'].map(v=>({v,cur:v===a.status,pts:LOWERS(v)&&!LOWERS(a.status)?a.w:0})),v=>askSingle(d,a,v));break}
+    openMenu(b,['open','inprog','closed','ignored'].map(v=>({v,cur:v===a.status,pts:LOWERS(v)&&!LOWERS(a.status)?dropIf(d,[a.n]):0})),v=>askSingle(d,a,v));break}
   case 'bulkdd':{e.stopPropagation();if(S.menu&&S.menu.anchor===b){closeLayer();return}log('bulk_menu_open',S.sel.length);
     const sts=S.sel.map(n=>d.alerts.find(x=>x.n===n).status);
-    openMenu(b,['open','inprog','closed','ignored'].map(v=>({v,dis:sts.every(s=>s===v)?`All selected alerts are already ${ST[v][0]}`:'',pts:LOWERS(v)?S.sel.map(n=>d.alerts.find(x=>x.n===n)).filter(x=>!LOWERS(x.status)).reduce((t,x)=>t+x.w,0):0})),v=>askBulk(d,v));break}
+    openMenu(b,['open','inprog','closed','ignored'].map(v=>({v,dis:sts.every(s=>s===v)?`All selected alerts are already ${ST[v][0]}`:'',pts:LOWERS(v)?dropIf(d,S.sel.filter(n=>!LOWERS(alertOf(d,n).status))):0})),v=>askBulk(d,v));break}
   case 'calc':calcImpact(d);break;
-  case 'calcReset':log('calc_reset','');S.calc=null;render();break;
+  case 'calcReset':log('calc_reset','');S.calc=null;if(S.am)S.focus=null;render();break;
   case 'more':S.more[b.dataset.k]=!S.more[b.dataset.k];log('entity_more',b.dataset.k);renderEnt();break;
   case 'viewAlerts':log('view_alerts','');toast({kind:'info',title:'Opens the Alerts page',body:`In the product, this opens the Alerts page filtered to ${d.name} in a new tab. It isn’t part of this prototype.`});break;
  }
 });
 document.addEventListener('input',e=>{if(e.target.id==='esearch'){S.q=e.target.value;renderEnt();clearTimeout(window._lq);window._lq=setTimeout(()=>log('entity_search',S.q),600)}});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(document.getElementById('layer').innerHTML){closeLayer();return}}
+ if(e.key==='Escape'){if(document.getElementById('layer').innerHTML){closeLayer();return}
+  if(S.am){amClose('esc');return}
+  if(S.view==='wide'){log('back_to_summary','esc');S.focus=null;S.anim='shrink';S.view='narrow';S.ntab=S.wtab==='alerts'?'exposure':S.wtab;S.sel=[];render()}
+  else if(S.view==='narrow'){log('close_drawer','esc');hidePast(S.id);S.view='table';S.id=null;S.sel=[];S.calc=null;render()}}
 });
 window.addEventListener('resize',()=>{if(S.menu&&Date.now()-S.menu.at>300)closeLayer()});
 document.addEventListener('scroll',e=>{if(S.menu&&Date.now()-S.menu.at>300&&!(e.target.closest&&e.target.closest('.menu')))closeLayer()},true);
 
 /* ================= FACILITATOR PANEL ================= */
 const TASKS=[
- ['הבנת המצב','פתחו את המשתמש Isaac Williams. מה מצב הסיכון שלו, ולמה?','הפותח מוצא את הציון, ההתראות הפתוחות ודגלי הסיכון בלי להיכנס ל-Investigate.'],
- ['כניסה לתחקור','אתם רוצים לחקור את המשתמש לעומק ולראות על אילו נכסים הוא עלול להשפיע.','לוחץ Investigate ומזהה את רשימות הישויות בצד ימין.'],
- ['איתור נכס','בדקו אם המחשב WIN-HR-09 נמצא בטווח ההשפעה של המשתמש.','משתמש ב-Show more או בחיפוש ומוצא את WIN-HR-09.'],
- ['שינוי סטטוס בודד','התראת Credential Dumping טופלה. עדכנו את הסטטוס שלה בהתאם.','בוחר Closed, מאשר, ושם לב שהציון והאימפקט השתנו.'],
- ['שינוי סטטוס בבאלק','סמנו את Lateral Movement ואת Impossible Travel כ-In Progress בפעולה אחת.','בוחר שתיהן, Change state, In Progress, ומאשר.'],
- ['אימפקט על חלק מההתראות','מה האימפקט אם מסתכלים רק על Pass-the-Hash ועל Lateral Movement?','בוחר שתיהן, לוחץ Calculate impact, מבין את התווית Calculated on, וחוזר עם Back to default.'],
- ['פעולות שבוצעו','אילו פעולות כבר ננקטו על Pass-the-Hash? האם כולן הצליחו, ואם לא, למה?','פותח Show action taken ומוצא את הסיבה לכישלון ב-tooltip.'],
- ['רמדיאציה','בעקבות דגל הסיכון Compromised credentials, חסמו את המשתמש.','פותח את הדגל, Disable user, מאשר, ומוצא איפה זה נרשם.'],
- ['חזרה','חזרו לתצוגה המקוצרת של המשתמש.','לוחץ Back to overview.'],
+ ['הבנת המצב','פתחו את המשתמש Isaac Williams. מה הדבר הראשון שהייתם עושים כדי להוריד את הסיכון שלו, ולמה?','מזהה את Disable user כרמידיאציה המשתלמת ביותר וקורא את ההסבר שלה.'],
+ ['רמדיאציה','הורידו את ציון הסיכון של Isaac בפעולה שמורידה אותו הכי הרבה.','לוחץ Disable, מאשר, ורואה את הציון יורד ואת הרמידיאציה עוברת ל-Applied.'],
+ ['איום מול חשיפה','ברמידיאציה Revoke all sessions: מה איום פעיל ומה רק חשיפה?','פותח את השורה ומבחין בין Active threats ל-Exposures.'],
+ ['פעולות שבוצעו','אילו פעולות כבר ננקטו על Pass-the-Hash? האם כולן הצליחו, ואם לא, למה?','מוצא את Action taken הפתוח ואת סיבת הכישלון ב-tooltip.'],
+ ['אימפקט של התראה','על אילו מחשבים משפיעה Lateral Movement via PsExec?','פותח את Isolate host, קורא את שורת Hosts ולוחץ +1 more.'],
+ ['אימפקט על כמה התראות','מה האימפקט אם מסתכלים רק על Pass-the-Hash ועל Lateral Movement?','פותח Manage alerts, בוחר את שתיהן, Calculate impact, ומבין את Calculated on.'],
+ ['סגירה בבאלק','Impossible Travel ו-Suspicious Inbox Forwarding Rule לא רלוונטיות. סגרו את שתיהן ובדקו מה קרה לציון.','בוחר את שתיהן במודאל, Change status, Closed, מאשר, ורואה את הציון יורד.'],
+ ['חזרה','חזרו לטבלת המשתמשים.','סוגר את המודאל ואת המגירה.'],
 ];
 let facOpen=false;
 function toggleFac(){facOpen=!facOpen;renderFac()}
@@ -926,6 +1130,7 @@ render();
   else if(k==='pick')click(`.mi[data-v=${v}]`);
   else if(k==='ok')click('[data-m=ok]');
   else if(k==='more')click(`[data-act=more][data-k=${v}]`);
+  else if(['rtog','rapply','emore','amopen','amclose'].includes(k))click(`[data-act=${k}]${v?`[data-k="${v}"]`:''}`);
   else if(k==='q'){S.q=v;render()}
   else if(k==='sim')S.sim=v;
   else if(k==='wait')await new Promise(r=>setTimeout(r,+v));
